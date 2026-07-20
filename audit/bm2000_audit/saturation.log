@@ -1,0 +1,4 @@
+# Saturation checks (Sage 10.8, 2026-07-21, unconditional)
+E0 (-8,36): saturation index = 1
+E  (-12,36): saturation index = 1
+E33 (-35,240): saturation index = 1
