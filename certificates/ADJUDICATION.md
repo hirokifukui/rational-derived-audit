@@ -23,3 +23,14 @@ BEFORE any build.  Every verdict below postdates the freeze.
 - T7b's algebraic core is exact (`deltaFp_eq_zero_of_D6` [P]).
 What does not survive: the bridge from all of the above to "r and s are rational".
 It does not exist (P2), because it was assumed (P1).
+
+
+## Addendum (2026-07-21): prose discharge scan
+Lines 557-625 of the layout text (from the printed assumption to the
+concluding exhaustion sentence) were scanned for discharge language
+(removal or suspension of the assumption, complementary case analysis,
+"for the moment", "now suppose", "otherwise"): none is present. The sole
+"Conversely" in the span is T8's converse, recorded above as a
+non-load-bearing non-sequitur (P4). This textual scan complements the
+structural kernel record (P2: the concluding universal is not derivable
+from T1, T3-T8; P3: f''-splitting enters only through the assumption).
