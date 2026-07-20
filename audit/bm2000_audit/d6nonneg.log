@@ -1,0 +1,12 @@
+grid [-3,3]^2 step 1/12 : min D6 = 0  negative point: None
+  D6(101,-97) = 30116705134892  sign +
+  D6(1000,3) = 62644800352432  sign +
+  D6(-7,10000) = 5134916041875746852  sign +
+  D6(1000,1000) = 3988020978009000000  sign +
+  D6(-10000,10000) = 32000000090000002700000000  sign +
+  D6(3,-100000) = 6300356008010064800432  sign +
+random large samples negative count: 0
+D6(t,t) = (4) * (t - 1)^2 * t^2 * (t^2 - t + 9/4)  (>=0 ? leading + and roots:) [(0.000000000000000, 2), (1.00000000000000, 2)]
+=> BM's Table-3 stationary-point argument shows only that the 3 critical pts have D6 in {0,0,1/2};
+   it does NOT by itself prove global D6>=0.  Global nonneg confirmed here numerically and,
+   rigorously, by the team's kernel SOS certificate [P] (ADJUDICATION P5).

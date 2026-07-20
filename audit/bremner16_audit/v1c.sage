@@ -1,0 +1,32 @@
+print("--- Theorem 4.1 quad factor of f' ---")
+Ft.<t> = FunctionField(QQ)
+Rt.<X> = PolynomialRing(Ft)
+p = (t+1)*(t^2-4*t+1)/(1-3*t^2)
+f = X*(X-1)*(X-1/p)*(X-1/(2-p))
+f1 = f.derivative(X)
+r1 = (-1+3*t^2)/(4*(-1+t^2))
+lead = 4
+quad, rem = f1.quo_rem(lead*(X-r1))
+print("remainder zero:", rem==0)
+print("quad =", quad)
+disc = quad.discriminant()
+print("disc(quad) =", disc.factor())
+print("disc/3 square?:", (disc/3).is_square())
+# claimed f' roots: (-1+3t^2)/(4(t^2-1)) and (1-7t^2 ∓ t(1+t^2)sqrt3)/(t^4-14t^2+1)
+# so the two conjugate roots sum = 2(1-7t^2)/(t^4-14t^2+1), product=((1-7t^2)^2-3t^2(1+t^2)^2)/(t^4-14t^2+1)^2
+S = 2*(1-7*t^2)/(t^4-14*t^2+1)
+Pr = ((1-7*t^2)^2 - 3*t^2*(1+t^2)^2)/(t^4-14*t^2+1)^2
+print("quad == X^2 - S X + Pr:", quad == X^2 - S*X + Pr)
+
+print()
+print("--- Theorem 3.3 ---")
+Fl.<lam> = FunctionField(QQ)
+Rl.<X> = PolynomialRing(Fl)
+p = lam*(lam^2-9)/(3*(lam^2-1))
+f = (X-p)*(X-p/3)*(X^2-3)
+f1 = f.derivative(X); f2 = f1.derivative(X)
+c = lam^2+3
+claim_f1 = 4*(X-c/(4*lam))*(X-c/((lam+1)*(lam-3)))*(X+c/((lam-1)*(lam+3)))
+claim_f2 = 12*X*(X-(3+p^2)/(2*p))
+print("f'  == claim_f1:", f1==claim_f1)
+print("f'' == claim_f2:", f2==claim_f2)

@@ -1,0 +1,12 @@
+p_true  = a0^2 + a0*b0 + b0^2   (BM line 417 prints  p = -(a0^2+a0 b0+b0^2))
+q_true  = a0^2*b0 + a0*b0^2   (BM line 417 prints  q =  a0 b0 (a0+b0))
+PASS T6 p_true = +(a0^2+a0 b0+b0^2)  [BM's printed minus sign is a typo]
+PASS T6 q_true = a0 b0 (a0+b0)  [BM correct]
+PASS T6 fwd identity with CORRECT p: 4p^3-27q^2 = [(a0-b0)(a0-c0)(b0-c0)]^2
+FAIL T6 fwd identity with BM's PRINTED p (minus): FAILS
+DDF_res / (sym*D6c^3) = -4096
+PASS S9' BM line-568 form: Delta(DeltaF)[resultant] = -2^12 * sym * D6^3
+FAIL S9' line-611 AS PRINTED (2^8 * sym * Delta(f')^3): WRONG
+PASS S9' corrected line-611 (prefactor 1: sym * Delta(f')^3): CORRECT
+Consistency: with Delta(f')=-16 D6, sym*Delta(f')^3 = sym*(-16 D6)^3 = -2^12 sym D6^3 = line 568. QED team P6.
+=== resolve done ===

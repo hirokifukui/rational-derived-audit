@@ -1,0 +1,64 @@
+==== S3 / a-map: E and the p(2,1,1) rational-derived conditions ====
+E: y^2=x^3+12x^2-108x  rank = 1  torsion = (2, 2)
+PASS S3 E rank = 1
+PASS S3 E torsion = (Z/2 x Z/2)
+  n=1: a=0   9a^2-6a+9 sq? True  9a^2-14a+9 sq? True
+  n=2: a=90/77   9a^2-6a+9 sq? True  9a^2-14a+9 sq? True
+  n=3: a=497610/167167   9a^2-6a+9 sq? True  9a^2-14a+9 sq? True
+  n=-1: a=90/77   9a^2-6a+9 sq? True  9a^2-14a+9 sq? True
+  n=-2: a=497610/167167   9a^2-6a+9 sq? True  9a^2-14a+9 sq? True
+PASS S3 a-map: 9a^2-6a+9 and 9a^2-14a+9 both squares for all sampled n*P
+  y'  = 4*X^3 + (-3*a - 3)*X^2 + 2*a*X
+  y'' = 12*X^2 + (-6*a - 6)*X + 2*a
+  disc(y'') = (36) * (a^2 - 2/3*a + 1)
+
+==== S11 sec 2.3 curves ====
+E1: y^2=w(w+30)(w+120) rank 1 tors (2, 2)
+E2: y^2=w(w-150)(w+450) rank 1 tors (2, 2)
+PASS S11 E1 rank = 1
+PASS S11 E2 rank = 1
+PASS S11 E1 torsion Klein-4
+PASS S11 E2 torsion Klein-4
+PASS S11 z^2=9w^3+195w^2+975w+1125 ~ E1 (isomorphic over Q)
+PASS S11 z^2=1125w^3+975w^2+195w+9 ~ E2 (isomorphic over Q)
+disc(f_D) = -1 * 2^26 * 3^22 * 5^15
+PASS S11 disc(f_D) = 2^26 * 3^22 * 5^15
+  #J(F_7) = 64  (BM claims 64)
+PASS S11 #J(F_7) = 64
+  #J(F_41) = 1296  (BM claims 1296)
+PASS S11 #J(F_41) = 1296
+PASS S11 gcd(64,1296) forces #Jtors | 16
+PASS S11 (3,432) on D
+
+==== S12 sec 3 ====
+PASS S12 (x^2(x-1)^2)' splits over Q(sqrt3)
+PASS S12 (x^2(x-1)^2)'' splits over Q(sqrt3)
+  2-isogenous codomains: [(0, 0, 0, -2316, 42896), (0, 0, 0, 24, 56), (0, 0, 0, -876, -9520)]
+PASS S12 E is 2-isogenous to Z^2=W(W^2-24W+576)
+PASS S12 P=(18-12sqrt3,144-72sqrt3) on E(K)
+PASS S12 a(P)=1 (degenerate)
+PASS S12 a(-P)=(37-20 sqrt3)/13
+PASS S12 x^2(x-1)(x-a(-P)): y' splits over K
+PASS S12 x^2(x-1)(x-a(-P)): y'' splits over K
+
+==== S12 Table 4/5 sample: rk[E/Q(sqrt m)] = rk[E_m/Q]+rk[E_1/Q], rk[E_1/Q]=1 ====
+PASS S12 rk[E_1/Q]=rk[E/Q]=1
+  m=-1: rk[E_m/Q]=0 -> pred rk[E/Q(sqrt m)]=1  (BM Table: 1)
+PASS S12 rk[E/Q(sqrt -1)] pred 1
+  m=-2: rk[E_m/Q]=0 -> pred rk[E/Q(sqrt m)]=1  (BM Table: 1)
+PASS S12 rk[E/Q(sqrt -2)] pred 1
+  m=-3: rk[E_m/Q]=0 -> pred rk[E/Q(sqrt m)]=1  (BM Table: 1)
+PASS S12 rk[E/Q(sqrt -3)] pred 1
+  m=-7: rk[E_m/Q]=0 -> pred rk[E/Q(sqrt m)]=1  (BM Table: 1)
+PASS S12 rk[E/Q(sqrt -7)] pred 1
+  m=-11: rk[E_m/Q]=2 -> pred rk[E/Q(sqrt m)]=3  (BM Table: 3)
+PASS S12 rk[E/Q(sqrt -11)] pred 3
+  m=5: rk[E_m/Q]=1 -> pred rk[E/Q(sqrt m)]=2  (BM Table: 2)
+PASS S12 rk[E/Q(sqrt 5)] pred 2
+  m=2: rk[E_m/Q]=0 -> pred rk[E/Q(sqrt m)]=1  (BM Table: 1)
+PASS S12 rk[E/Q(sqrt 2)] pred 1
+  m=3: rk[E_m/Q]=0 -> pred rk[E/Q(sqrt m)]=1  (BM Table: 1)
+PASS S12 rk[E/Q(sqrt 3)] pred 1
+  m=13: rk[E_m/Q]=1 -> pred rk[E/Q(sqrt m)]=2  (BM Table: 2)
+PASS S12 rk[E/Q(sqrt 13)] pred 2
+=== curves done ===

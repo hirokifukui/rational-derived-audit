@@ -1,0 +1,5 @@
+Theorem 6 reverse-direction exclusion check (u/v ; p=H ; Q=f/3 ; cubic ; gcd(p,Q)):
+  u/v=-4: p=12 Q=8 cubic=X^3 - 12*X + 8 disc=5184 gcd(p,Q)=4 CONTRADICTS (p,Q)=1
+  u/v=-5: p=1 Q=0 cubic=(X - 1) * X * (X + 1) disc=4 gcd(p,Q)=1 does NOT contradict (p,Q)=1
+  u/v=-6: p=4 Q=0 cubic=(X - 2) * X * (X + 2) disc=256 gcd(p,Q)=4 CONTRADICTS (p,Q)=1
+=> BM claim (all three contradict (p,Q)=1) fails at u/v=-5 (gcd=1, degenerate x^3-x).

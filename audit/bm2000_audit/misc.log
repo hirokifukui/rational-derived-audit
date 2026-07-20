@@ -1,0 +1,18 @@
+== Theorem 1: y^2=(16a^2-16a+9)(4a^2-4a+6) -- Jacobian rank ==
+  quartic coeffs (p x^4+q x^3+r x^2+s x+t): p,q,r,s,t = 64 -128 196 -132 54
+  Jacobian E: y^2=x^3-27 I x-27 J = Elliptic Curve defined by y^2 = x^3 - 788400*x - 257040000 over Rational Field
+  rank = 0  analytic_rank = 0  torsion = (2, 2)
+PASS T1 Jacobian rank 0 (=> finitely many pts; BM: only a=1/2)
+PASS T1 (a,b)=(1/2,5) is a rational point of the quartic
+  a=1/2 quintic x^2(x-1)^2(x-1/2) fully splits (all derivs)? False  (BM: degenerate, not a NEW rational-derived quintic)
+
+== Theorem 4 (Schulz) discriminant reformulation ==
+PASS T4 Res(f,f') = 108((P/3)^3+(Q/2)^2)
+PASS T4 -3((P/3)^3+(Q/2)^2) = -Res/36  (so '=square' <=> Res=-square)
+
+== Theorem 6 reverse: u/v=-4,-5,-6 are the only pairwise-identification collisions ==
+  R1=R2: 2*u + 10*v-(u + 6*v) = u + 4*v = 0  => u/v = -4
+  R1=R3: 2*u + 10*v-(-3*u - 16*v) = 5*u + 26*v = 0  => u/v = -26/5
+  R2=R3: u + 6*v-(-3*u - 16*v) = 4*u + 22*v = 0  => u/v = -11/2
+  (BM's u/v=-4,-5,-6 arise from the coprimality/identification analysis; roots distinct otherwise.)
+=== misc done ===

@@ -1,0 +1,114 @@
+=== A. General formulas: p'(x) == d/dx p(x) ===
+PASS  A2 n=1 deriv
+PASS  A2 n=1 degree=(2n+1)^2
+PASS  A2 n=2 deriv
+PASS  A2 n=2 degree=(2n+1)^2
+PASS  A2 n=3 deriv
+PASS  A2 n=3 degree=(2n+1)^2
+PASS  A2 n=4 deriv
+PASS  A2 n=4 degree=(2n+1)^2
+PASS  A2 n=5 deriv
+PASS  A2 n=5 degree=(2n+1)^2
+PASS  A3 n=1 p'
+PASS  A3 n=1 p''
+PASS  A3 n=1 degree=(2n+1)^2+1
+PASS  A3 n=2 p'
+PASS  A3 n=2 p''
+PASS  A3 n=2 degree=(2n+1)^2+1
+PASS  A3 n=3 p'
+PASS  A3 n=3 p''
+PASS  A3 n=3 degree=(2n+1)^2+1
+PASS  A3 n=4 p'
+PASS  A3 n=4 p''
+PASS  A3 n=4 degree=(2n+1)^2+1
+PASS  A3 n=5 p'
+PASS  A3 n=5 p''
+PASS  A3 n=5 degree=(2n+1)^2+1
+PASS  A4 (a,b,c)=(1,1,2)
+PASS  A4 (a,b,c)=(2,3,5)
+PASS  A4 (a,b,c)=(1,2,3)
+PASS  A4 (a,b,c)=(3,1,4)
+PASS  A5
+PASS  A6
+FAIL  A7
+PASS  A8-i
+PASS  A8-ii
+PASS  A9
+PASS  A10-i
+PASS  A10-ii
+PASS  A11
+
+=== B. Numerical examples: derivative + integrality of roots/crit pts ===
+PASS  B1 derivative
+PASS  B1 roots integral
+PASS  B1 crit pts integral
+PASS  B2 derivative
+PASS  B2 roots integral
+PASS  B2 crit pts integral
+PASS  B3 derivative
+PASS  B3 roots integral
+PASS  B3 crit pts integral
+PASS  B4 derivative
+PASS  B4 roots integral
+PASS  B4 crit pts integral
+PASS  B5 derivative
+PASS  B5 roots integral
+PASS  B5 crit pts integral
+PASS  B6-smallest derivative
+PASS  B6-smallest roots integral
+PASS  B6-smallest crit pts integral
+PASS  B6-largest derivative
+PASS  B6-largest roots integral
+PASS  B6-largest crit pts integral
+PASS  B7 derivative
+PASS  B7 roots integral
+PASS  B7 crit pts integral
+PASS  B8-i derivative
+PASS  B8-i roots integral
+PASS  B8-i crit pts integral
+PASS  B8-ii derivative
+PASS  B8-ii roots integral
+PASS  B8-ii crit pts integral
+PASS  B9 derivative
+PASS  B9 roots integral
+PASS  B9 crit pts integral
+PASS  B10 derivative
+PASS  B10 roots integral
+PASS  B10 crit pts integral
+PASS  B10 p''
+
+=== Corollary 6.4 tested against nice quartics with simple zero root ===
+PASS  B6-smallest (a) all roots even
+PASS  B6-smallest (b) some nonzero root mult of 4
+PASS  B6-smallest (c) <=1 crit pt odd
+PASS  B6-largest (a) all roots even
+PASS  B6-largest (b) some nonzero root mult of 4
+PASS  B6-largest (c) <=1 crit pt odd
+
+=== Theorem 7.1: q=p' iff (7.2),(7.3) for three-root polynomials ===
+PASS  Thm7.1 (m0,m1,m2)=(1,1,1)
+PASS  Thm7.1 (m0,m1,m2)=(1,1,2)
+PASS  Thm7.1 (m0,m1,m2)=(2,1,1)
+PASS  Thm7.1 (m0,m1,m2)=(3,1,1)
+PASS  Thm7.1 (m0,m1,m2)=(1,2,2)
+PASS  Thm7.1 (m0,m1,m2)=(2,2,2)
+PASS  Thm7.1 (m0,m1,m2)=(1,1,3)
+PASS  Thm7.1 (m0,m1,m2)=(2,3,1)
+PASS  Thm7.1 (m0,m1,m2)=(1,2,3)
+PASS  Thm7.1 (m0,m1,m2)=(4,2,3)
+
+=== Corollary 5.2(a) consistency: A2 family degrees are odd squares ===
+PASS  A2 n=1: d odd square
+PASS  A2 n=2: d odd square
+PASS  A2 n=3: d odd square
+PASS  A2 n=4: d odd square
+PASS  A2 n=5: d odd square
+PASS  A2 n=6: d odd square
+PASS  A2 n=7: d odd square
+
+=== Theorem 5.1 consistency check on B9 (antisymmetric) ===
+PASS  B9 m0/g=1 odd square
+PASS  B9 d/g=9 odd square
+
+SUMMARY: PASS=99 FAIL=1
+1

@@ -1,0 +1,49 @@
+% Printable / self-contained version of the verify_audit blueprint.
+% Builds with plain  pdflatex print.tex  (no leanblueprint/plastex toolchain
+% needed): the plasTeX commands \lean, \leanok, \uses, \proves, \notready are
+% neutralised below so the document is standalone-compilable LaTeX.
+
+\documentclass[a4paper]{report}
+
+\usepackage[textwidth=15cm]{geometry}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{amsthm}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{hyperref}
+\usepackage[nameinlink, capitalize]{cleveref}
+
+% ---- theorem environments (numbered within chapter) ----
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+% ---- neutralise plasTeX / blueprint commands so this compiles standalone ----
+\newcommand{\lean}[1]{{\footnotesize\textsf{[lean: \detokenize{#1}]}}}
+\newcommand{\leanok}{}
+\newcommand{\notready}{}
+\newcommand{\discussion}[1]{}
+\newcommand{\proves}[1]{}
+% \uses: emit invisible refs so undefined labels warn but nothing prints.
+\makeatletter
+\newcommand{\uses}[1]{\@for\next:=#1\do{\vphantom{\ref{\next}}}\ignorespaces}
+\makeatother
+
+\input{macros/common}
+
+\title{Blueprint --- \texttt{verify\_audit}\\[2mm]
+  \large The 60-year full-audit of the rational-derived / nice-polynomials family}
+\author{Champagne \textperiodcentered\ \texttt{lean\_formalization/verify\_audit}}
+\date{Corpus ledger v2 (frozen 2026-07-18)}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\input{content}
+\end{document}

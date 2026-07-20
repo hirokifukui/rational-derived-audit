@@ -1,0 +1,24 @@
+Sage generator G = (-2 : 20 : 1)
+Q = (75 : 405 : 1)
+Q equals +-G + torsion? Q = -G + (-6 : 0 : 1)
+Q relation: is Q - G torsion? +Infinity
+Q relation: is Q + G torsion? 2
+height(Q)= 2.15854772935436  height(G)= 2.15854772935436  ratio= 1.00000000000000
+Q divisible attempts (is Q = 2*R?):
+  Q.division_points(2) = []
+  G.division_points(2) = []
+regulator E = 2.15854772935436
+height(Q)/regulator = 1.00000000000000
+
+--- table points n=2,3 exact coords ---
+n=2 : (5329/100, -129283/1000)
+n=3 : (2447877675/4713241, -116043549439635/10232446211)
+n=4 : (978328360054081/6685637635600, 25593591021206391940079/17286785808865496000)
+
+paper n=2 pt (5329/100,129283/1000): on curve & equals 2Q?
+  =2Q? False
+n=2 a=167167/497610
+n=3 a=-128665027260/69283212011
+n=4 a=7010366636418797651/4173952380480465660
+neg of 3Q a = 128665027260/69283212011
+a(-3Q) = 497610/167167

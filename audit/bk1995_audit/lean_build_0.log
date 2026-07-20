@@ -1,0 +1,10 @@
+AuditBK1995.lean:149:5: warning: Variable name `h00` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+AuditBK1995.lean:149:31: warning: Variable name `h48` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

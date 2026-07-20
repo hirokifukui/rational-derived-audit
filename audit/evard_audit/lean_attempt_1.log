@@ -1,0 +1,351 @@
+Audit_evard.lean:42:4: warning: This simp argument is unused:
+  derivative_one
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_mul, derivative_sub, derivative_X, derivative_C, d̵e̵r̵i̵v̵a̵t̵i̵v̵e̵_̵o̵n̵e̵,̵ ̵mul_one, one_mul, mul_zero,
+  ̲  ̲ ̲ ̲sub_zero, zero_mul, zero_add, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit_evard.lean:42:38: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_mul, derivative_sub, derivative_X, derivative_C,
+  ̵  ̵ ̵ ̵derivative_one, mul_one,
+  ̲  ̲ ̲ ̲one_mul, m̵u̵l̵_̵z̵e̵r̵o̵,̵ ̵sub_zero, zero_mul, zero_add,
+  ̵  ̵ ̵ ̵add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit_evard.lean:42:58: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_mul, derivative_sub, derivative_X, derivative_C,
+  ̵  ̵ ̵ ̵derivative_one, mul_one,
+  ̲  ̲ ̲ ̲one_mul, mul_zero, sub_zero, zero_m̵u̵l̵,̵ ̵z̵e̵r̵o̵_̵add,
+  ̵  ̵ ̵ ̵add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit_evard.lean:42:68: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_mul, derivative_sub, derivative_X, derivative_C,
+  ̵  ̵ ̵ ̵derivative_one, mul_one,
+  ̲  ̲ ̲ ̲one_mul, mul_zero, sub_zero, zero_mul, z̵e̵r̵o̵_̵add,̵
+  ̵ ̵ ̵ ̵ ̵a̵d̵d̵_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit_evard.lean:43:4: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_mul, derivative_sub, derivative_X, derivative_C,
+  ̵  ̵ ̵ ̵derivative_one, mul_one,
+  ̲  ̲ ̲ ̲one_mul, mul_zero, sub_zero, zero_mul, zero_add,̵
+  ̵ ̵ ̵ ̵ ̵a̵d̵d̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit_evard.lean:92:19: error: Type mismatch: After simplification, term
+  h
+ has type
+  4 = 0 ∨ ↑y1 * ↑y2 + ↑y1 * ↑y3 + ↑y2 * ↑y3 = 0
+but is expected to have type
+  ↑x1 * ↑x2 + ↑x1 * ↑x3 + ↑x2 * ↑x3 = 0
+Audit_evard.lean:101:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?b ∣ ?a
+in the target expression
+  ↑x1 = 0
+
+x1 x2 x3 y1 y2 y3 : ℤ
+h1 : 3 * (x1 + x2 + x3) = 4 * (y1 + y2 + y3)
+h2 : 2 * (x1 * x2 + x1 * x3 + x2 * x3) = 4 * (y1 * y2 + y1 * y3 + y2 * y3)
+h3 : x1 * x2 * x3 = 4 * (y1 * y2 * y3)
+c1 : ↑x1 + ↑x2 + ↑x3 = 0
+c2 : ↑x1 * ↑x2 + ↑x1 * ↑x3 + ↑x2 * ↑x3 = 0
+c3 : ↑x1 * ↑x2 * ↑x3 = 0
+e1 : ↑x1 = 0
+e2 : ↑x2 = 0
+e3 : ↑x3 = 0
+⊢ 2 ∣ x1
+Audit_evard.lean:103:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?b ∣ ?a
+in the target expression
+  ↑x2 = 0
+
+x1 x2 x3 y1 y2 y3 : ℤ
+h1 : 3 * (x1 + x2 + x3) = 4 * (y1 + y2 + y3)
+h2 : 2 * (x1 * x2 + x1 * x3 + x2 * x3) = 4 * (y1 * y2 + y1 * y3 + y2 * y3)
+h3 : x1 * x2 * x3 = 4 * (y1 * y2 * y3)
+c1 : ↑x1 + ↑x2 + ↑x3 = 0
+c2 : ↑x1 * ↑x2 + ↑x1 * ↑x3 + ↑x2 * ↑x3 = 0
+c3 : ↑x1 * ↑x2 * ↑x3 = 0
+e1 : ↑x1 = 0
+e2 : ↑x2 = 0
+e3 : ↑x3 = 0
+ha1 : 2 ∣ x1
+⊢ 2 ∣ x2
+Audit_evard.lean:105:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?b ∣ ?a
+in the target expression
+  ↑x3 = 0
+
+x1 x2 x3 y1 y2 y3 : ℤ
+h1 : 3 * (x1 + x2 + x3) = 4 * (y1 + y2 + y3)
+h2 : 2 * (x1 * x2 + x1 * x3 + x2 * x3) = 4 * (y1 * y2 + y1 * y3 + y2 * y3)
+h3 : x1 * x2 * x3 = 4 * (y1 * y2 * y3)
+c1 : ↑x1 + ↑x2 + ↑x3 = 0
+c2 : ↑x1 * ↑x2 + ↑x1 * ↑x3 + ↑x2 * ↑x3 = 0
+c3 : ↑x1 * ↑x2 * ↑x3 = 0
+e1 : ↑x1 = 0
+e2 : ↑x2 = 0
+e3 : ↑x3 = 0
+ha1 : 2 ∣ x1
+ha2 : 2 ∣ x2
+⊢ 2 ∣ x3
+Audit_evard.lean:110:11: error(lean.unknownIdentifier): Unknown identifier `ha1`
+Audit_evard.lean:110:16: error(lean.unknownIdentifier): Unknown identifier `ha2`
+Audit_evard.lean:110:21: error(lean.unknownIdentifier): Unknown identifier `ha3`
+Audit_evard.lean:123:37: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?b ∣ ?a
+in the target expression
+  ↑u1 = 0
+
+x1 x2 x3 y1 y2 y3 : ℤ
+h1 : 3 * (x1 + x2 + x3) = 4 * (y1 + y2 + y3)
+h2 : 2 * (x1 * x2 + x1 * x3 + x2 * x3) = 4 * (y1 * y2 + y1 * y3 + y2 * y3)
+h3 : x1 * x2 * x3 = 4 * (y1 * y2 * y3)
+c1 : ↑x1 + ↑x2 + ↑x3 = 0
+c2 : ↑x1 * ↑x2 + ↑x1 * ↑x3 + ↑x2 * ↑x3 = 0
+c3 : ↑x1 * ↑x2 * ↑x3 = 0
+e1 : ↑x1 = 0
+e2 : ↑x2 = 0
+e3 : ↑x3 = 0
+u1 : ℤ
+hu1 : x1 = 2 * u1
+u2 : ℤ
+hu2 : x2 = 2 * u2
+u3 : ℤ
+hu3 : x3 = 2 * u3
+hsum : 3 * (u1 + u2 + u3) = 2 * (y1 + y2 + y3)
+cu : ↑u1 + ↑u2 + ↑u3 = 0
+e : ↑u1 = 0
+⊢ 2 ∣ u1
+Audit_evard.lean:126:37: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?b ∣ ?a
+in the target expression
+  ↑u2 = 0
+
+x1 x2 x3 y1 y2 y3 : ℤ
+h1 : 3 * (x1 + x2 + x3) = 4 * (y1 + y2 + y3)
+h2 : 2 * (x1 * x2 + x1 * x3 + x2 * x3) = 4 * (y1 * y2 + y1 * y3 + y2 * y3)
+h3 : x1 * x2 * x3 = 4 * (y1 * y2 * y3)
+c1 : ↑x1 + ↑x2 + ↑x3 = 0
+c2 : ↑x1 * ↑x2 + ↑x1 * ↑x3 + ↑x2 * ↑x3 = 0
+c3 : ↑x1 * ↑x2 * ↑x3 = 0
+e1 : ↑x1 = 0
+e2 : ↑x2 = 0
+e3 : ↑x3 = 0
+u1 : ℤ
+hu1 : x1 = 2 * u1
+u2 : ℤ
+hu2 : x2 = 2 * u2
+u3 : ℤ
+hu3 : x3 = 2 * u3
+hsum : 3 * (u1 + u2 + u3) = 2 * (y1 + y2 + y3)
+cu : ↑u1 + ↑u2 + ↑u3 = 0
+e : ↑u2 = 0
+⊢ 2 ∣ u2
+Audit_evard.lean:129:37: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?b ∣ ?a
+in the target expression
+  ↑u3 = 0
+
+x1 x2 x3 y1 y2 y3 : ℤ
+h1 : 3 * (x1 + x2 + x3) = 4 * (y1 + y2 + y3)
+h2 : 2 * (x1 * x2 + x1 * x3 + x2 * x3) = 4 * (y1 * y2 + y1 * y3 + y2 * y3)
+h3 : x1 * x2 * x3 = 4 * (y1 * y2 * y3)
+c1 : ↑x1 + ↑x2 + ↑x3 = 0
+c2 : ↑x1 * ↑x2 + ↑x1 * ↑x3 + ↑x2 * ↑x3 = 0
+c3 : ↑x1 * ↑x2 * ↑x3 = 0
+e1 : ↑x1 = 0
+e2 : ↑x2 = 0
+e3 : ↑x3 = 0
+u1 : ℤ
+hu1 : x1 = 2 * u1
+u2 : ℤ
+hu2 : x2 = 2 * u2
+u3 : ℤ
+hu3 : x3 = 2 * u3
+hsum : 3 * (u1 + u2 + u3) = 2 * (y1 + y2 + y3)
+cu : ↑u1 + ↑u2 + ↑u3 = 0
+e : ↑u3 = 0
+⊢ 2 ∣ u3
+Audit_evard.lean:152:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?b ∣ ?a
+in the target expression
+  ↑y1 = 0
+
+x1 x2 x3 y1 y2 y3 : ℤ
+h1 : 3 * (x1 + x2 + x3) = 4 * (y1 + y2 + y3)
+h2 : 2 * (x1 * x2 + x1 * x3 + x2 * x3) = 4 * (y1 * y2 + y1 * y3 + y2 * y3)
+h3 : x1 * x2 * x3 = 4 * (y1 * y2 * y3)
+c1 : ↑x1 + ↑x2 + ↑x3 = 0
+c2 : ↑x1 * ↑x2 + ↑x1 * ↑x3 + ↑x2 * ↑x3 = 0
+c3 : ↑x1 * ↑x2 * ↑x3 = 0
+e1 : ↑x1 = 0
+e2 : ↑x2 = 0
+e3 : ↑x3 = 0
+u1 : ℤ
+hu1 : x1 = 2 * u1
+u2 : ℤ
+hu2 : x2 = 2 * u2
+u3 : ℤ
+hu3 : x3 = 2 * u3
+hy3 : y1 * y2 * y3 = 2 * (u1 * u2 * u3)
+hy2 : y1 * y2 + y1 * y3 + y2 * y3 = 2 * (u1 * u2 + u1 * u3 + u2 * u3)
+d3 : ↑y1 * ↑y2 * ↑y3 = 0
+d2 : ↑y1 * ↑y2 + ↑y1 * ↑y3 + ↑y2 * ↑y3 = 0
+p : ↑y1 = 0
+q : ↑y2 = 0
+⊢ 2 ∣ y1
+Audit_evard.lean:153:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?b ∣ ?a
+in the target expression
+  ↑y2 = 0
+
+x1 x2 x3 y1 y2 y3 : ℤ
+h1 : 3 * (x1 + x2 + x3) = 4 * (y1 + y2 + y3)
+h2 : 2 * (x1 * x2 + x1 * x3 + x2 * x3) = 4 * (y1 * y2 + y1 * y3 + y2 * y3)
+h3 : x1 * x2 * x3 = 4 * (y1 * y2 * y3)
+c1 : ↑x1 + ↑x2 + ↑x3 = 0
+c2 : ↑x1 * ↑x2 + ↑x1 * ↑x3 + ↑x2 * ↑x3 = 0
+c3 : ↑x1 * ↑x2 * ↑x3 = 0
+e1 : ↑x1 = 0
+e2 : ↑x2 = 0
+e3 : ↑x3 = 0
+u1 : ℤ
+hu1 : x1 = 2 * u1
+u2 : ℤ
+hu2 : x2 = 2 * u2
+u3 : ℤ
+hu3 : x3 = 2 * u3
+hy3 : y1 * y2 * y3 = 2 * (u1 * u2 * u3)
+hy2 : y1 * y2 + y1 * y3 + y2 * y3 = 2 * (u1 * u2 + u1 * u3 + u2 * u3)
+d3 : ↑y1 * ↑y2 * ↑y3 = 0
+d2 : ↑y1 * ↑y2 + ↑y1 * ↑y3 + ↑y2 * ↑y3 = 0
+p : ↑y1 = 0
+q : ↑y2 = 0
+⊢ 2 ∣ y2
+Audit_evard.lean:154:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?b ∣ ?a
+in the target expression
+  ↑y1 = 0
+
+x1 x2 x3 y1 y2 y3 : ℤ
+h1 : 3 * (x1 + x2 + x3) = 4 * (y1 + y2 + y3)
+h2 : 2 * (x1 * x2 + x1 * x3 + x2 * x3) = 4 * (y1 * y2 + y1 * y3 + y2 * y3)
+h3 : x1 * x2 * x3 = 4 * (y1 * y2 * y3)
+c1 : ↑x1 + ↑x2 + ↑x3 = 0
+c2 : ↑x1 * ↑x2 + ↑x1 * ↑x3 + ↑x2 * ↑x3 = 0
+c3 : ↑x1 * ↑x2 * ↑x3 = 0
+e1 : ↑x1 = 0
+e2 : ↑x2 = 0
+e3 : ↑x3 = 0
+u1 : ℤ
+hu1 : x1 = 2 * u1
+u2 : ℤ
+hu2 : x2 = 2 * u2
+u3 : ℤ
+hu3 : x3 = 2 * u3
+hy3 : y1 * y2 * y3 = 2 * (u1 * u2 * u3)
+hy2 : y1 * y2 + y1 * y3 + y2 * y3 = 2 * (u1 * u2 + u1 * u3 + u2 * u3)
+d3 : ↑y1 * ↑y2 * ↑y3 = 0
+d2 : ↑y1 * ↑y2 + ↑y1 * ↑y3 + ↑y2 * ↑y3 = 0
+p : ↑y1 = 0
+q : ↑y3 = 0
+⊢ 2 ∣ y1
+Audit_evard.lean:155:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?b ∣ ?a
+in the target expression
+  ↑y3 = 0
+
+x1 x2 x3 y1 y2 y3 : ℤ
+h1 : 3 * (x1 + x2 + x3) = 4 * (y1 + y2 + y3)
+h2 : 2 * (x1 * x2 + x1 * x3 + x2 * x3) = 4 * (y1 * y2 + y1 * y3 + y2 * y3)
+h3 : x1 * x2 * x3 = 4 * (y1 * y2 * y3)
+c1 : ↑x1 + ↑x2 + ↑x3 = 0
+c2 : ↑x1 * ↑x2 + ↑x1 * ↑x3 + ↑x2 * ↑x3 = 0
+c3 : ↑x1 * ↑x2 * ↑x3 = 0
+e1 : ↑x1 = 0
+e2 : ↑x2 = 0
+e3 : ↑x3 = 0
+u1 : ℤ
+hu1 : x1 = 2 * u1
+u2 : ℤ
+hu2 : x2 = 2 * u2
+u3 : ℤ
+hu3 : x3 = 2 * u3
+hy3 : y1 * y2 * y3 = 2 * (u1 * u2 * u3)
+hy2 : y1 * y2 + y1 * y3 + y2 * y3 = 2 * (u1 * u2 + u1 * u3 + u2 * u3)
+d3 : ↑y1 * ↑y2 * ↑y3 = 0
+d2 : ↑y1 * ↑y2 + ↑y1 * ↑y3 + ↑y2 * ↑y3 = 0
+p : ↑y1 = 0
+q : ↑y3 = 0
+⊢ 2 ∣ y3
+Audit_evard.lean:156:35: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?b ∣ ?a
+in the target expression
+  ↑y2 = 0
+
+x1 x2 x3 y1 y2 y3 : ℤ
+h1 : 3 * (x1 + x2 + x3) = 4 * (y1 + y2 + y3)
+h2 : 2 * (x1 * x2 + x1 * x3 + x2 * x3) = 4 * (y1 * y2 + y1 * y3 + y2 * y3)
+h3 : x1 * x2 * x3 = 4 * (y1 * y2 * y3)
+c1 : ↑x1 + ↑x2 + ↑x3 = 0
+c2 : ↑x1 * ↑x2 + ↑x1 * ↑x3 + ↑x2 * ↑x3 = 0
+c3 : ↑x1 * ↑x2 * ↑x3 = 0
+e1 : ↑x1 = 0
+e2 : ↑x2 = 0
+e3 : ↑x3 = 0
+u1 : ℤ
+hu1 : x1 = 2 * u1
+u2 : ℤ
+hu2 : x2 = 2 * u2
+u3 : ℤ
+hu3 : x3 = 2 * u3
+hy3 : y1 * y2 * y3 = 2 * (u1 * u2 * u3)
+hy2 : y1 * y2 + y1 * y3 + y2 * y3 = 2 * (u1 * u2 + u1 * u3 + u2 * u3)
+d3 : ↑y1 * ↑y2 * ↑y3 = 0
+d2 : ↑y1 * ↑y2 + ↑y1 * ↑y3 + ↑y2 * ↑y3 = 0
+p : ↑y2 = 0
+q : ↑y3 = 0
+⊢ 2 ∣ y2
+Audit_evard.lean:157:35: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?b ∣ ?a
+in the target expression
+  ↑y3 = 0
+
+x1 x2 x3 y1 y2 y3 : ℤ
+h1 : 3 * (x1 + x2 + x3) = 4 * (y1 + y2 + y3)
+h2 : 2 * (x1 * x2 + x1 * x3 + x2 * x3) = 4 * (y1 * y2 + y1 * y3 + y2 * y3)
+h3 : x1 * x2 * x3 = 4 * (y1 * y2 * y3)
+c1 : ↑x1 + ↑x2 + ↑x3 = 0
+c2 : ↑x1 * ↑x2 + ↑x1 * ↑x3 + ↑x2 * ↑x3 = 0
+c3 : ↑x1 * ↑x2 * ↑x3 = 0
+e1 : ↑x1 = 0
+e2 : ↑x2 = 0
+e3 : ↑x3 = 0
+u1 : ℤ
+hu1 : x1 = 2 * u1
+u2 : ℤ
+hu2 : x2 = 2 * u2
+u3 : ℤ
+hu3 : x3 = 2 * u3
+hy3 : y1 * y2 * y3 = 2 * (u1 * u2 * u3)
+hy2 : y1 * y2 + y1 * y3 + y2 * y3 = 2 * (u1 * u2 + u1 * u3 + u2 * u3)
+d3 : ↑y1 * ↑y2 * ↑y3 = 0
+d2 : ↑y1 * ↑y2 + ↑y1 * ↑y3 + ↑y2 * ↑y3 = 0
+p : ↑y2 = 0
+q : ↑y3 = 0
+⊢ 2 ∣ y3

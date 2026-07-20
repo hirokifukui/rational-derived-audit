@@ -1,0 +1,37 @@
+== Table 5 all rows (robust) ==
+  m=  2: rk[E_m]=0 (rigorous) pred=1 BM=1 OK
+  m=  3: rk[E_m]=0 (rigorous) pred=1 BM=1 OK
+  m=  5: rk[E_m]=1 (rigorous) pred=2 BM=2 OK
+  m=  6: rk[E_m]=0 (rigorous) pred=1 BM=1 OK
+  m=  7: rk[E_m]=1 (rigorous) pred=2 BM=2 OK
+  m= 11: rk[E_m]=1 (rigorous) pred=2 BM=2 OK
+  m= 13: rk[E_m]=1 (rigorous) pred=2 BM=2 OK
+  m= 17: rk[E_m]=1 (rigorous) pred=2 BM=2 OK
+  m= 19: rk[E_m]=1 (rigorous) pred=2 BM=2 OK
+  m= 21: rk[E_m]=0 (rigorous) pred=1 BM=1 OK
+  m= 29: rk[E_m]=1 (rigorous) pred=2 BM=2 OK
+  m= 33: rk[E_m]=1 (rigorous) pred=2 BM=1 MISMATCH
+  m= 37: rk[E_m]=1 (rigorous) pred=2 BM=2 OK
+  m= 41: rk[E_m]=1 (rigorous) pred=2 BM=2 OK
+Unable to compute the rank with certainty (lower bound=0).
+This could be because Sha(E/Q)[2] is nontrivial.
+Try calling something like two_descent(second_limit=13) on the
+curve then trying this command again.  You could also try rank
+with only_use_mwrank=False.
+  m= 57: rk[E_m]=0 (analytic) pred=1 BM=1 OK
+  m= 73: rk[E_m]=1 (rigorous) pred=2 BM=2 OK
+FAIL Table 5: all 16 rows match BM (57 via analytic rank)
+  analytic-only rows: [57]
+
+== Table 1 & 2 decided rows ==
+PASS T1 p(2,1,1) x^2(x-1)(x-90/77) Q-derived
+PASS T1 p(3,1) x^3(x-1) Q-derived
+PASS T1 p(4) x^4 Q-derived
+PASS T1 p(2,2) x^2(x-1)^2 NOT Q-derived
+PASS T1 p(2,2) reason disc(y'')=48=16*3
+PASS T2 p(5) x^5 Q-derived
+PASS T2 p(4,1) x^4(x-1) Q-derived
+PASS T2 p(3,2) x^3(x-1)^2 NOT Q-derived
+PASS T2 p(3,2) reason 10x^2-12x+3 disc=24=4*6 (sqrt6)
+PASS T2 p(2,2,1) x^2(x-1)^2(x-a) generic NOT Q-derived (Theorem 1) - a=1/2 only sol, degenerate
+=== finish done ===

@@ -1,0 +1,717 @@
+% ============================================================================
+%  content.tex  --  body of the verify_audit blueprint
+%  Track: Champagne / lean_formalization / verify_audit
+%  Source of truth: CORPUS.md (family ledger v2, frozen 2026-07-18).
+%  \lean{} names are the fully-qualified declarations of the Audit_*.lean files
+%  in the vault, each grep-verified to exist (see BLUEPRINT_STATUS.md log).
+%  \leanok is asserted only for declarations covered by the recorded kernel
+%  certificate (CORPUS v2: 13 audit Lean files, error 0 / sorry 0 /
+%  native_decide 0, all std-3, #print axioms run on claude.ai).
+%  White nodes (no \lean) = open kernel: CAS-only (BM 2000), Magma-pending,
+%  refuted/conjectural, or unobtained papers.
+% ============================================================================
+
+\chapter{Introduction: the audit programme}
+
+\begin{remark}[Theme]\label{rem:theme}
+This blueprint is the dependency graph of a single research programme:
+\emph{the first complete kernel-level audit of every published claim in one
+60-year problem family} --- the \emph{rational-derived} / \emph{nice}
+polynomials (polynomials whose roots and all critical points are rational,
+resp.\ integral).  The terminal state of the programme is that every numbered
+claim in the family sits in exactly one of the boxes
+\{\,kernel-verified $\;\sound$/$\soundmc$, explicit conjecture $\conj$,
+documented defect $\gap$/$\refuted$, or bibliographically-recorded
+$\unobtainable$\,\}, so that no claim is left of unknown status.  Both possible
+outcomes (many errors / soundness confirmed) yield a registered-report
+conclusion.
+\end{remark}
+
+\begin{remark}[Legend]\label{rem:legend}
+Node colour tracks \emph{Lean-formalisation} status only:
+\textcolor{ForestGreen}{green} $=$ kernel-verified (\leanok);
+white $=$ open kernel (not formalised in Lean: CAS-only, Magma-pending,
+conjectural/refuted, or unobtained).
+The inline badge tracks the \emph{mathematical verdict}, orthogonally:
+$\sound$ / $\soundmc$ (machine/CAS) / $\gap$ / $\refuted$ / $\conj$ /
+$\erratum$ / $\pendingmagma$ / $\unobtainable$.
+A green node carrying a $\gap$ badge is a defect whose \emph{existence} has been
+kernel-certified (the Lean lemma proves the paper's step fails).
+\end{remark}
+
+\begin{definition}[The orbit engine $E_0$]\label{def:E0}
+Let $E_0$ be the elliptic curve of conductor $576$ with Weierstrass model
+$(0,0,0,-156,560)$.  The unifying discovery of the programme is that $E_0$
+runs through the whole family: it is (i) the Buchholz--MacDougall auxiliary
+curve $z^2 = w(w-6)(w+18)$ [isomorphism confirmed], (ii) the Jacobian of
+Stroeker's Example 4.1, and (iii) the orbit engine of the correspondence
+theory; BM's Tables 4/5 are the rank table of the real quadratic twists of
+$E_0$.  Klamkin's $\sim$1950 quartic is the $n=2$ fibre of one $E_0$-orbit
+$(a=14/5)$; the family's 75-year history is the discovery history of the
+splitting of that single orbit.
+\emph{Established by independent CAS computation (MC); not Lean-formalised
+--- white node.}
+\end{definition}
+
+% ============================================================================
+\chapter{The pioneer layer (Tier B, 1950--1994)}
+% AuditTierB.lean — all identities kernel-verified (std-3), SOUND-MC.
+% ============================================================================
+
+\begin{remark}[Scope]\label{rem:tierb-scope}
+\uses{def:E0}
+Seven ``pioneer note'' papers form the historical spine.  Every algebraic and
+numeric claim below is proved for real by \texttt{ring}/\texttt{norm\_num} in
+\texttt{AuditTierB.lean} and is kernel-verified (std-3).  Residual gaps are the
+lost Miller counterexample (\Cref{rem:carroll-refuted}) and 2.5 unobtained
+Australian-journal papers (\Cref{rem:unobtainable}).
+\end{remark}
+
+\begin{lemma}[BFM: nice cubics $\leftrightarrow$ Pythagorean data]\label{lem:bfm}
+\lean{AuditTierB.bfm_dickson}\leanok
+Buddenhagen--Ford--May (Math.\ Mag.\ 1992): the Dickson/reparametrisation
+identities generating nice cubics, and the box/nice-cubic normal forms.
+$\sound$
+\end{lemma}
+\begin{proof}\leanok\uses{rem:tierb-scope}
+Polynomial identities (\lean{AuditTierB.bfm_reparam}, \lean{AuditTierB.bfm_nicecubic},
+\lean{AuditTierB.bfm_box}, \lean{AuditTierB.bfm_intro}, \lean{AuditTierB.bfm_intro_deriv},
+\lean{AuditTierB.bfm_rs_disc}) closed by \texttt{ring}.
+\end{proof}
+
+\begin{lemma}[Schulz: cubics with a rational root]\label{lem:schulz}
+\lean{AuditTierB.sch_bm_faithful}\leanok
+Schulz (Math.\ Mag.\ 1991): the discriminant $\Delta=(q/2)^2+(p/3)^3$ criterion
+and the worked examples/counterexample discriminants. $\sound$
+\end{lemma}
+\begin{proof}\leanok\uses{rem:tierb-scope}
+\lean{AuditTierB.schDelta}, \lean{AuditTierB.sch_ex2}, \lean{AuditTierB.sch_ex2_disc},
+\lean{AuditTierB.sch_ctrex_disc}, \lean{AuditTierB.sch_ex3}, \lean{AuditTierB.sch_ex3_Delta}.
+\end{proof}
+
+\begin{lemma}[Graham--Roberts: a Diophantine equation from calculus]\label{lem:gr}
+\lean{AuditTierB.gr_crit_disc}\leanok
+Graham--Roberts (Math.\ Mag.\ 1989): the critical-value discriminant condition,
+its symmetry $a\leftrightarrow b$, the transform, and the general $q$-version.
+$\sound$
+\end{lemma}
+\begin{proof}\leanok\uses{rem:tierb-scope}
+\lean{AuditTierB.gr_symmetry}, \lean{AuditTierB.gr_transform},
+\lean{AuditTierB.gr_general_symmetry}, \lean{AuditTierB.gr_general_transform},
+\lean{AuditTierB.gr_row1_T1}, \lean{AuditTierB.gr_row1_T2}.
+\end{proof}
+
+\begin{lemma}[Guy: the base point is on $E_0$]\label{lem:guy}
+\lean{AuditTierB.guy_eq_bm_curve}\leanok
+Guy (Monthly 1989, ``Unsolved problems come of age''): the reported base point
+lies on the BM auxiliary curve --- a machine witness for the $E_0$ thread.
+$\sound$
+\end{lemma}
+\begin{proof}\leanok\uses{def:E0,lem:bfm}
+\lean{AuditTierB.guy_basepoint} and \lean{AuditTierB.guy_eq_bm_curve} by \texttt{norm\_num}/\texttt{ring}.
+\end{proof}
+
+\begin{lemma}[Griffiths--Hirst: cubic examination cubics]\label{lem:gh}
+\lean{AuditTierB.gh_exam_disc}\leanok
+Griffiths--Hirst (Monthly 1994): the exam-question cofactor/discriminant and the
+two nice-cubic type families, plus Oldknow's specialisations. $\sound$
+\end{lemma}
+\begin{proof}\leanok\uses{rem:tierb-scope}
+\lean{AuditTierB.gh_exam_cofactor}, \lean{AuditTierB.gh_type1_disc},
+\lean{AuditTierB.gh_type2_disc}, \lean{AuditTierB.gh_type2_eq3},
+\lean{AuditTierB.gh_oldknow_m1}, \lean{AuditTierB.gh_oldknow_m3}.
+\end{proof}
+
+\begin{lemma}[Bruggeman--Gush: nice cubics for curve sketching]\label{lem:bg}
+\lean{AuditTierB.bg_fpp_root}\leanok
+Bruggeman--Gush (Math.\ Mag.\ 1980): the root/sum relations and the Table~1
+rows (all six recovered). $\sound$
+\end{lemma}
+\begin{proof}\leanok\uses{rem:tierb-scope}
+\lean{AuditTierB.bg_ab}, \lean{AuditTierB.bg_sum},
+\lean{AuditTierB.bg_table_r1}, \lean{AuditTierB.bg_table_r2}.
+\end{proof}
+
+\begin{lemma}[Carroll: the 308/360 nice quartic and general derivative]\label{lem:carroll}
+\lean{AuditTierB.carroll_qn_deriv}\leanok
+Carroll (Monthly 1989, p.129--130): the worked $(308,360)$ quartic --- its
+$P'$, $P''$, and the average-of-roots fingerprint $167$ --- and the general
+$q_n$-derivative identity. $\sound$
+\end{lemma}
+\begin{proof}\leanok\uses{rem:tierb-scope}
+\lean{AuditTierB.carroll_third_deriv}, \lean{AuditTierB.carroll308_Pp},
+\lean{AuditTierB.carroll308_Ppp}, \lean{AuditTierB.carroll308_avg}.
+\end{proof}
+
+\begin{conjecture}[Carroll 1989 uniqueness --- refuted]\label{rem:carroll-refuted}
+\uses{lem:carroll,def:E0}
+Carroll (p.130) conjectured uniqueness; Guy's column reports a Miller
+counterexample \emph{whose polynomial is absent from the literature}.
+Verdict $\refuted$.  The lost counterexample was mechanically reconstructed as
+the orbit $n=3$ fibre $x^2(x-668668)(x-1990440)$ (all $f',f''$ roots integral,
+inequivalent to Klamkin (5)) --- established by CAS (MC), \emph{not
+Lean-formalised: white / open kernel}.
+\end{conjecture}
+
+% ============================================================================
+\chapter{Buchholz--Kelly 1995 (pilot: infinitely many RDQs)}
+% AuditBK1995.lean
+% ============================================================================
+
+\begin{definition}[The curve $E$, the $a$-map, the RDQ condition]\label{def:bk-objects}
+\lean{AuditBK1995.onE}\leanok
+The elliptic curve $E: y^2 = x(x-48)(x+6)$ carrying the rational-derived quartic
+data, the read-off map $a$ (Lemma 4), and the square-condition \texttt{rdqCond}
+an RDQ must satisfy. $\sound$
+\end{definition}
+\begin{proof}\leanok
+\lean{AuditBK1995.amap}, \lean{AuditBK1995.rdqCond}, \lean{AuditBK1995.Q_on_E},
+\lean{AuditBK1995.torsion_on_E}, \lean{AuditBK1995.disc_E}.
+\end{proof}
+
+\begin{lemma}[$a$-values and non-RDQ 2-torsion]\label{lem:bk-avalues}
+\lean{AuditBK1995.a_at_Q}\leanok
+$a(75,405)=90/77$ satisfies the RDQ square-condition, while $a=5/3,\,3/5$ at
+$(0,0),(48,0)$ give non-square discriminants (hence not RDQ). $\sound$
+\end{lemma}
+\begin{proof}\leanok\uses{def:bk-objects}
+\lean{AuditBK1995.rdqCond_at_Q}, \lean{AuditBK1995.a_at_00_48},
+\lean{AuditBK1995.a00_not_rdq}, \lean{AuditBK1995.a48_not_rdq},
+\lean{AuditBK1995.rescale_identity}, \lean{AuditBK1995.depress_identity},
+\lean{AuditBK1995.quad_product}.
+\end{proof}
+
+\begin{theorem}[Buchholz--Kelly main characterisation]\label{thm:bk-main}
+\lean{AuditBK1995.bk1995_main}\leanok
+Theorem 1: the RDPs are exactly the subgroup $E_S(\Q)$, a \emph{proper} subgroup
+($(0,0)\notin E_S$); and (Theorem 2 / Lemma 4) the injectivity of $a$ on
+$E_A(\Q)\cong\Z$ yields infinitely many ($\aleph_0$) rational-derived quartics.
+Verdict: $\sound$ (the two printed $y$-sign flips are an $\erratum$ with no
+mathematical consequence, adjudicated on claude.ai using generator $(75,405)$).
+\end{theorem}
+\begin{proof}\leanok\uses{lem:bk-avalues}
+Wrapper \texttt{bk1995\_main} carries the elliptic-curve-deep inputs (rank of
+$E$, group structure, Lemmata 1--4) as bound hypotheses; the non-RDP facts for
+$(0,0),(48,0)$ are derived inside from the proven non-square discriminants.
+\end{proof}
+
+% ============================================================================
+\chapter{Buchholz--MacDougall 2000 (the central paper)}
+% Sage-only audit (bm2000_audit/AUDIT_BM2000.md). No Lean file => white nodes.
+% ============================================================================
+
+\begin{remark}[Audit mode]\label{rem:bm-mode}
+\uses{def:E0}
+BM 2000 (the core of Family~1) was audited entirely by independent SageMath
+computation (\texttt{bm2000\_audit/}, all logs archived) and \emph{not}
+Lean-formalised.  Every node in this chapter is therefore white (open kernel);
+computable algebraic claims carry $\soundmc$.
+\end{remark}
+
+\begin{theorem}[BM rational classification (computable core)]\label{thm:bm-class}
+\uses{rem:bm-mode}
+The computable algebraic assertions of the rational-derived classification are
+$\soundmc$ (verified in Sage). White node --- CAS-only.
+\end{theorem}
+
+\begin{theorem}[BM Theorem 2 (conditional)]\label{thm:bm-thm2}
+\uses{thm:bm-class}
+Conditionally sound. White node ($\soundmc$ under its stated hypothesis).
+\end{theorem}
+
+\begin{conjecture}[BM Conjectures 1 and 2]\label{conj:bm-conj12}
+\uses{rem:bm-mode}
+Stated as explicit conjectures. $\conj$.  Conjecture~2 (no $p_{3,1,1}$ is
+$\Q$-derived) is later \emph{proved} by Flynn (\Cref{thm:flynn-main}).
+\end{conjecture}
+
+\begin{theorem}[BM Theorem 7 --- proof gap]\label{thm:bm-thm7}
+\uses{thm:bm-class}
+The proof of Theorem 7 has a $\gap$ [P, confirmed; consistent with the prior
+known calibration point].  White node --- open kernel.
+\end{theorem}
+
+\begin{theorem}[BM Table 5, $m=33$ --- rank error]\label{thm:bm-table5}
+\uses{thm:bm-class,def:E0}
+Table 5 records rank $1$ for $m=33$; the true rank is $2$
+(base $1$ + twist$_{33}$ $1$; independently verified on claude.ai, triple
+confirmation). Verdict: genuine mathematical error $\gap$.  White node.
+\end{theorem}
+
+\begin{remark}[BM Observation 1 and typos]\label{rem:bm-obs1}
+\uses{rem:bm-mode}
+Observation 1 is literally false; three typos (line 417 sign, line 611
+prefactor, the $u/v=-5$ exclusion). $\erratum$ (no mathematical consequence).
+White node.
+\end{remark}
+
+% ============================================================================
+\chapter{Flynn 2001 (Conjecture 2 proved --- most load-bearing)}
+% AuditFlynn2001.lean
+% ============================================================================
+
+\begin{definition}[The curves $F_1$ and $C_1$]\label{def:flynn-curves}
+\lean{AuditFlynn2001.onF1}\leanok
+The genus-2 curve $C_1$ and its bielliptic cover $F_1$ used in Flynn's descent.
+\end{definition}
+\begin{proof}\leanok
+\lean{AuditFlynn2001.onC1}; membership witnessed by
+\lean{AuditFlynn2001.C1_at_3}, \lean{AuditFlynn2001.F1_lift_pm3},
+\lean{AuditFlynn2001.C1_at_15_none}.
+\end{proof}
+
+\begin{lemma}[Discriminant square-conditions]\label{lem:flynn-disc}
+\lean{AuditFlynn2001.disc_qppp}\leanok
+The three derivative discriminants of $q(x)=x^3(x-1)(x-a)$ are
+$4a^2-2a+4,\ 9a^2-12a+9,\ 4a^2-7a+4$. $\sound$
+\end{lemma}
+\begin{proof}\leanok
+\lean{AuditFlynn2001.disc_qpp_x}, \lean{AuditFlynn2001.disc_qp_x2} by \texttt{ring}.
+\end{proof}
+
+\begin{lemma}[Reduction to an $F_1$-point]\label{lem:flynn-reduce}
+\lean{AuditFlynn2001.reduce_to_F1}\leanok
+The three square-conditions (1.1) transform a $\Q$-derived $p_{3,1,1}$ into a
+rational affine point of $F_1$. $\sound$
+\end{lemma}
+\begin{proof}\leanok\uses{def:flynn-curves,lem:flynn-disc}
+Threaded identities \lean{AuditFlynn2001.covering_scalar},
+\lean{AuditFlynn2001.F1_covers_C1}, \lean{AuditFlynn2001.lem21_id1},
+\lean{AuditFlynn2001.lem21_id2}, \lean{AuditFlynn2001.lem21_id3},
+\lean{AuditFlynn2001.invol2_core}.
+\end{proof}
+
+\begin{lemma}[Torsion / model over $\Q(\sqrt{-15})$]\label{lem:flynn-e52}
+\lean{AuditFlynn2001.P1_on_E52}\leanok
+The point and 2-torsion on the elliptic model $E_{52}$ over $\Q(\sqrt{-15})$
+used by the rank-1 elliptic Chabauty step. $\sound$
+\end{lemma}
+\begin{proof}\leanok
+\lean{AuditFlynn2001.torsion2_on_E52}.
+\end{proof}
+
+\begin{theorem}[Flynn: no $p_{3,1,1}$ is $\Q$-derived]\label{thm:flynn-main}
+\lean{AuditFlynn2001.flynn2001_main}\leanok
+$= $ BM Conjecture 2 $=$ Flynn Theorem 3.3.  For all $a\ne 0,1$, the polynomial
+$x^3(x-1)(x-a)$ is not $\Q$-derived.  Verdict: $\sound$ (the quintic side is
+sound; all rank claims independently re-confirmed by rigorous Sage 2-descent,
+no Magma needed).  Most load-bearing result of the family.
+\end{theorem}
+\begin{proof}\leanok\uses{lem:flynn-reduce,lem:flynn-e52,conj:bm-conj12}
+Wrapper theorem carrying the two deep inputs as bound hypotheses: \texttt{hBM}
+(the BM reduction) and \texttt{hChab} (Lemmas 3.1--3.2, the rank-1 elliptic
+Chabauty over $\Q(\sqrt{-15})$ with the 11-adic power series forcing $X=\pm3$).
+The identity content is proved for real and threaded in.
+\end{proof}
+
+% ============================================================================
+\chapter{Stroeker 2006 (Example 4.1 rank error)}
+% Audit_stroeker.lean
+% ============================================================================
+
+\begin{definition}[The two families $E_1,E_2$]\label{def:stroeker-curves}
+\lean{AuditStroeker.onE1}\leanok
+The two elliptic families of Stroeker's report, with Weierstrass discriminant
+helper \lean{AuditStroeker.wDisc}.
+\end{definition}
+\begin{proof}\leanok
+\lean{AuditStroeker.onE2}, \lean{AuditStroeker.disc_E1},
+\lean{AuditStroeker.torsion_on_E1}, \lean{AuditStroeker.P18_on_E1},
+\lean{AuditStroeker.P1_on_E1}, \lean{AuditStroeker.P2_on_E1},
+\lean{AuditStroeker.param_9t7}.
+\end{proof}
+
+\begin{lemma}[Factorisation / discriminant backbone]\label{lem:stroeker-alg}
+\lean{AuditStroeker.eq3_disc}\leanok
+The $f$/$f'$ factorisations and the $f',f''$ discriminant conditions
+(Eqs.\ 2--4). $\sound$
+\end{lemma}
+\begin{proof}\leanok\uses{def:stroeker-curves}
+\lean{AuditStroeker.intro_f_factor}, \lean{AuditStroeker.intro_fp_factor},
+\lean{AuditStroeker.eq2_expand}, \lean{AuditStroeker.eq4_disc}.
+\end{proof}
+
+\begin{remark}[$E_2$ discriminant typo]\label{rem:stroeker-typo}
+\lean{AuditStroeker.disc_E2_typo_gap}\leanok
+The printed $E_2$ discriminant's last quadratic factor reads $8T^2+42T+25$; the
+true factor is $81T^2+42T+25$ (digit-drop). $\erratum$.  Both the correct value
+(\lean{AuditStroeker.disc_E2_correct}) and the falsity of the printed one are
+kernel-certified.
+\end{remark}
+
+\begin{example}[Stroeker Example 4.1 --- rank error]\label{ex:stroeker-41}
+\lean{AuditStroeker.f42_fp_roots}\leanok
+For $f_{42}=(x-\tfrac32)(x+\tfrac12)(x-3)(x-1)$ the paper reports rank $2$; the
+true rank is $1$ (2-descent bounds $(1,1)$, analytic rank $1$, one independent
+generator; independently verified). Verdict: genuine mathematical error $\gap$.
+The green node certifies the algebraic data ($f'$ roots, $f''$ discriminant
+$=3\cdot10^2$); the rank claim itself is the open (white) kernel below.
+\end{example}
+\begin{proof}\leanok\uses{lem:stroeker-alg,def:E0}
+\lean{AuditStroeker.f42}, \lean{AuditStroeker.f42_expand},
+\lean{AuditStroeker.f42_fpp_disc}.  $\Jac(E_2)$ of Ex.\ 4.1 is $E_0$.
+\end{proof}
+
+\begin{theorem}[Stroeker Theorems 3.1--3.2 (wrapper)]\label{thm:stroeker-main}
+\lean{AuditStroeker.stroeker_thm31_32}\leanok
+The rank-conditional characterisation, with the ``$(18,0)$ has infinite order''
+and Table-1 descent counts carried as bound hypotheses. $\sound$ (identity
+content); rank inputs are external.
+\end{theorem}
+\begin{proof}\leanok\uses{ex:stroeker-41,rem:stroeker-typo}
+\lean{AuditStroeker.ex41_F1}, \lean{AuditStroeker.ex42_F2}, \lean{AuditStroeker.ex51},
+\lean{AuditStroeker.q5}, \lean{AuditStroeker.P1_on_q5}.
+\end{proof}
+
+% ============================================================================
+\chapter{Bremner--Carrillo 2016 and Carrillo 2019}
+% Audit_bremner16.lean, Audit_carrillo.lean
+% ============================================================================
+
+\begin{lemma}[Quartic derivative factorisations]\label{lem:bc-deriv}
+\lean{Audit_bremner16.quartic_deriv1}\leanok
+General $f',f''$ for a monic quartic (Remark 1.1: only $f,f',f''$ matter).
+$\sound$
+\end{lemma}
+\begin{proof}\leanok
+\lean{Audit_bremner16.quartic_deriv2}.
+\end{proof}
+
+\begin{theorem}[Bremner--Carrillo Theorem 2.2]\label{thm:bc-22}
+\lean{Audit_bremner16.bremner16_thm22}\leanok
+$f(x)=x(x-1)(x-q)(x-q-1)$ with $q^2+1$ a square is a proper $\sqrt3$-derived
+quartic: $f,f'$ split over $\Q$, $f''$ over $\Q(\sqrt3)$. $\sound$
+\end{theorem}
+\begin{proof}\leanok\uses{lem:bc-deriv}
+\lean{Audit_bremner16.f22}, \lean{Audit_bremner16.thm22_deriv1},
+\lean{Audit_bremner16.thm22_deriv2}, \lean{Audit_bremner16.thm22_split_f'},
+\lean{Audit_bremner16.thm22_split_f''} with $k^2=q^2+1$, $s^2=3$ as bound inputs.
+Discriminants $4(q^2+1),\,12(q^2+1)$ certified.
+\end{proof}
+
+\begin{theorem}[Degree-12 surface (Theorem 3.3)]\label{thm:bc-surface}
+\lean{Audit_bremner16.deg12_E1_on_surface}\leanok
+The rational-function parametrisation of the degree-12 surface capturing all
+such quartics; the five defining relations $E_1,\dots,E_5$ hold on the surface.
+$\sound$
+\end{theorem}
+\begin{proof}\leanok\uses{thm:bc-22}
+\lean{Audit_bremner16.surf12}, \lean{Audit_bremner16.deg12_E5},
+\lean{Audit_bremner16.deg12_E4}, \lean{Audit_bremner16.deg12_E3},
+\lean{Audit_bremner16.deg12_E2}, \lean{Audit_bremner16.thm33_e2_zero},
+\lean{Audit_bremner16.thm33_deriv2}.
+\end{proof}
+
+\begin{theorem}[Bremner16 385-curve rank distribution]\label{thm:bc-385}
+\uses{thm:bc-surface}
+The bulk rank distribution over the 385 sampled curves rests on Magma.
+$\pendingmagma$ --- white node, open kernel (A9 re-verification queue).
+\end{theorem}
+
+\begin{lemma}[Carrillo intro / Choudhry cubics]\label{lem:carrillo-intro}
+\lean{AuditCarrillo.intro_cubic_f}\leanok
+The introductory nice cubic and Choudhry's $f_1',f_2'$ specimens. $\sound$
+\end{lemma}
+\begin{proof}\leanok
+\lean{AuditCarrillo.intro_cubic_fp}, \lean{AuditCarrillo.intro_cubic_fpp},
+\lean{AuditCarrillo.bm_quartic_gp}, \lean{AuditCarrillo.choudhry_f1p},
+\lean{AuditCarrillo.choudhry_f2p}.
+\end{proof}
+
+\begin{theorem}[Carrillo Theorem 0.1.1 (Top-Down family)]\label{thm:carrillo-011}
+\lean{AuditCarrillo.thm011_fp}\leanok
+The Top-Down $K$-derived quartic family, its derivative factorisations and
+discriminant cofactor ($48=3\cdot4^2$). $\sound$
+\end{theorem}
+\begin{proof}\leanok\uses{lem:carrillo-intro}
+\lean{AuditCarrillo.thm011_f}, \lean{AuditCarrillo.thm011_fpp},
+\lean{AuditCarrillo.thm011_disc_cofactor}, \lean{AuditCarrillo.thm011_disc_fpp},
+\lean{AuditCarrillo.thm011_fortyeight}.
+\end{proof}
+
+\begin{theorem}[Carrillo Theorem 0.2.1 (Bottom-Up) --- printed gap]\label{thm:carrillo-021}
+\lean{AuditCarrillo.thm021_x2coeff_gap}\leanok
+As printed, Theorem 0.2.1 is internally inconsistent: the displayed $f'$ is not
+the derivative of the displayed $f=(x-p)(x-p/3)(x-\sqrt3)(x+\sqrt3)$; the
+$x^2$-coefficients differ by exactly $(p^2-9)/p$ (agree only at $p^2=9$).
+Verdict $\gap$ (confirmed against rendered PDF, not OCR).  The green node
+kernel-certifies the discrepancy.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:carrillo-011}
+\lean{AuditCarrillo.thm021_lambda2_mismatch} exhibits the $\lambda=2$
+non-splitting witness.
+\end{proof}
+
+\begin{remark}[Carrillo thesis Thm 0.2.1 statement erratum]\label{rem:carrillo-p3}
+\uses{thm:carrillo-021,thm:bc-22}
+Independently: the printed constant $p/3$ is wrong; the correct value is $3/p$
+($=$ the Bremner--Carrillo 2016 Theorem 3.3 version).  $\erratum$ (verified: at
+$\lambda=2$ the printed version leaves $f',f''$ non-splitting; the corrected one
+splits). White node (statement-level).
+\end{remark}
+
+\begin{theorem}[Carrillo Sandwich / conic / degree-12 surface]\label{thm:carrillo-surface}
+\lean{AuditCarrillo.eq19_surface}\leanok
+The Sandwich construction, the bottom-up conic, and the degree-12 surface
+relation (Eq.\ 19). $\sound$ (with a non-propagating factor-2 typo in the
+Sandwich intermediate). $\erratum$
+\end{theorem}
+\begin{proof}\leanok\uses{thm:carrillo-021}
+\lean{AuditCarrillo.thm031_conj_quad}, \lean{AuditCarrillo.sandwich_f_expand},
+\lean{AuditCarrillo.sandwich_fpp_factor2}, \lean{AuditCarrillo.eq5_discriminant},
+\lean{AuditCarrillo.eq11_combination}, \lean{AuditCarrillo.bottomup_conic},
+\lean{AuditCarrillo.row_neg95_fp}, \lean{AuditCarrillo.row_97_fp}.
+\end{proof}
+
+\begin{theorem}[Carrillo search exhaustiveness]\label{thm:carrillo-search}
+\uses{thm:carrillo-surface}
+The exhaustiveness of Carrillo's rational-point search rests on Magma.
+$\pendingmagma$ --- white node.
+\end{theorem}
+
+% ============================================================================
+\chapter{Choudhry 2015 (``A Diophantine problem from calculus'')}
+% Audit_diocalc.lean
+% ============================================================================
+
+\begin{lemma}[Quartic nice family (\S2)]\label{lem:dio-quartic}
+\lean{AuditDiocalc.quartic_family}\leanok
+The parametrised nice-quartic family (Eqs.\ 1,2,10) and its $u=-1$ flagship
+instance. $\sound$
+\end{lemma}
+\begin{proof}\leanok
+\lean{AuditDiocalc.deriv_quartic}, \lean{AuditDiocalc.quartic_family_system},
+\lean{AuditDiocalc.quartic_numeric_factor}, \lean{AuditDiocalc.quartic_numeric_deriv},
+\lean{AuditDiocalc.quartic_numeric2_factor}, \lean{AuditDiocalc.quartic_numeric2_deriv},
+\lean{AuditDiocalc.quartic_symmetry_obstruction}.
+\end{proof}
+
+\begin{theorem}[Quintic reduction (\S3) with Eq.\ (24) typo]\label{thm:dio-quintic}
+\lean{AuditDiocalc.quintic_eq24_correct}\leanok
+The quintic reduction (Eqs.\ 16--27).  Printed Eq.\ (24)
+$q=-p+5(r+s)/6$ is wrong; correct is $q=-p+6(r+s)/5$ (detected via the (22)
+breakdown; non-propagating). $\erratum$.  Correct and printed both certified.
+\end{theorem}
+\begin{proof}\leanok\uses{lem:dio-quartic}
+\lean{AuditDiocalc.deriv_quintic}, \lean{AuditDiocalc.quintic_eq22_holds},
+\lean{AuditDiocalc.quintic_eq24_typo_fails}, \lean{AuditDiocalc.quintic_numeric1_deriv},
+\lean{AuditDiocalc.quintic_numeric2_deriv}, \lean{AuditDiocalc.quintic_family_from_point}.
+\end{proof}
+
+\begin{theorem}[Sextic construction (\S4)]\label{thm:dio-sextic}
+\lean{AuditDiocalc.sextic_family_from_point}\leanok
+The sextic family from $2P,3P$ on the curve (48). $\sound$
+\end{theorem}
+\begin{proof}\leanok\uses{thm:dio-quintic}
+\lean{AuditDiocalc.deriv_sextic}, \lean{AuditDiocalc.sextic_numeric_2P_deriv},
+\lean{AuditDiocalc.sextic_numeric_3P_deriv}.
+\end{proof}
+
+% ============================================================================
+\chapter{Anton--Sapar--Johari 2018 (Q-nice, the ``iff'' gap)}
+% Audit_qnice.lean
+% ============================================================================
+
+\begin{lemma}[Lemma 1.1: Vieta relations]\label{lem:qnice-11}
+\lean{AuditQnice.lemma11_relations_quartic}\leanok
+The relations (3),(4),(5) between base roots/multiplicities and residual
+critical points, proved for the all-simple quartic and bound as symmetric
+functions. $\sound$
+\end{lemma}
+\begin{proof}\leanok
+\lean{AuditQnice.lemma11_deriv_quartic}.
+\end{proof}
+
+\begin{theorem}[Theorem 2.1 construction (arithmetic core)]\label{thm:qnice-21-core}
+\lean{AuditQnice.thm21_eq5}\leanok
+The constructed sextuple $(a,b,c,q,r,s)$ satisfies the Lemma 1.1 system
+identically in the parameters (Eqs.\ 6--11). $\sound$ --- the construction
+itself is sound.
+\end{theorem}
+\begin{proof}\leanok\uses{lem:qnice-11}
+\lean{AuditQnice.thm21_eq3}, \lean{AuditQnice.thm21_eq4};
+instances \lean{AuditQnice.example1_system}, \lean{AuditQnice.example2_system},
+\lean{AuditQnice.example3_system}.
+\end{proof}
+
+\begin{theorem}[Theorem 2.1 ``iff'' claim --- gap]\label{thm:qnice-21-iff}
+\uses{thm:qnice-21-core}
+The paper states Theorem 2.1 as an ``iff''.  This is \emph{false}: sufficiency
+for arbitrary $u$ fails and necessity is unproven.  Verdict $\gap$ (the
+construction is sound, the biconditional is not).  White node --- open kernel
+(the false direction is not formalised because it does not hold).
+\end{theorem}
+
+% ============================================================================
+\chapter{Evard, MacLeod, Gonz\'alez-Jim\'enez, Flynn survey, Lee thesis}
+% ============================================================================
+
+\section{Evard (arXiv:math/0407256)}
+
+\begin{theorem}[Evard Theorem 6.3 / Corollary 6.4]\label{thm:evard-63}
+\lean{AuditEvard.evard_thm63_quartic}\leanok
+Nice polynomials of prime-power degree: the divisibility conclusions
+(a),(b),(c), proved via reduction to $\Z/2$ (parity) plus integer arithmetic.
+Verdict: $\sound$, GAP count $0$.
+\end{theorem}
+\begin{proof}\leanok
+\lean{AuditEvard.evard_deriv_quartic}, \lean{AuditEvard.parity_all_even},
+\lean{AuditEvard.parity_some_even}, \lean{AuditEvard.parity_two_even},
+\lean{AuditEvard.evard_prop41_avg_integer}, \lean{AuditEvard.evard_thm71_E1}.
+\end{proof}
+
+\section{MacLeod, ``'Nice' Rational Functions'' (arXiv:1312.1793)}
+
+\begin{lemma}[Derivative/critical identities]\label{lem:mac-deriv}
+\lean{AuditNiceRational.R32_crit_quartic}\leanok
+The $R_{2,1}$/$R_{3,2}$ derivative-numerator and critical-quartic identities.
+$\sound$ (one printed exponent typo, corrected). $\erratum$
+\end{lemma}
+\begin{proof}\leanok
+\lean{AuditNiceRational.R21a_deriv_num}, \lean{AuditNiceRational.R21b_deriv_num}.
+\end{proof}
+
+\begin{theorem}[Rusin-style elliptic construction (\S4)]\label{thm:mac-curve}
+\lean{AuditNiceRational.param_conic}\leanok
+The elliptic-curve construction (4.9) producing rational functions with 4
+rational critical points; 2-torsion and points certified with the corrected
+exponent-2 curve. $\sound$
+\end{theorem}
+\begin{proof}\leanok\uses{lem:mac-deriv}
+\lean{AuditNiceRational.curveRHS}, \lean{AuditNiceRational.curve_two_torsion_0},
+\lean{AuditNiceRational.curve_pt1}, \lean{AuditNiceRational.pF},
+\lean{AuditNiceRational.pX}, \lean{AuditNiceRational.ex_4_5_factor},
+\lean{AuditNiceRational.ex_2_8b_inflexion}.
+\end{proof}
+
+\section{Gonz\'alez-Jim\'enez, genus-5 covering (arXiv:1311.5759)}
+
+\begin{lemma}[Covering/resolvent backbone]\label{lem:g5-backbone}
+\lean{AuditGenus5.reduce_to_341}\leanok
+The covering-collection reduction, resolvent identities and torsion. $\sound$
+(polynomial/linear-algebra layer).
+\end{lemma}
+\begin{proof}\leanok
+\lean{AuditGenus5.id33_1}, \lean{AuditGenus5.disc_qppp},
+\lean{AuditGenus5.onF341}, \lean{AuditGenus5.sol341_on},
+\lean{AuditGenus5.lemmaA2_gamma}, \lean{AuditGenus5.lemmaA2_resolvent},
+\lean{AuditGenus5.factor_p1}, \lean{AuditGenus5.tors_E3}.
+\end{proof}
+
+\begin{theorem}[The four $C(\Q)$ determinations]\label{thm:g5-answers}
+\lean{AuditGenus5.chabauty_answer}\leanok
+The four arithmetic answers (Pell, Edwards, Bremner-9, $p_{3,1,1}$), carrying
+the Selmer/Chabauty inputs as bound hypotheses. $\soundmc$ (Magma-dependent
+Chabauty).
+\end{theorem}
+\begin{proof}\leanok\uses{lem:g5-backbone}
+\lean{AuditGenus5.answer_pell}, \lean{AuditGenus5.answer_edwards},
+\lean{AuditGenus5.answer_bremner9}, \lean{AuditGenus5.answer_p311};
+witnesses \lean{AuditGenus5.C31_points}, \lean{AuditGenus5.C32_point},
+\lean{AuditGenus5.C33_point}.
+\end{proof}
+
+\begin{theorem}[genus-5 Selmer tables]\label{thm:g5-selmer}
+\uses{thm:g5-answers}
+The Selmer-group tables rest on Magma. $\pendingmagma$ --- white node.
+\end{theorem}
+
+\section{Flynn, ``Coverings of Curves of Genus 2'' (LNCS survey)}
+
+\begin{theorem}[Conjecture-2 reduction (arithmetic core)]\label{thm:lncs-conj2}
+\lean{AuditLncscov.conj2_disc_product}\leanok
+For $q(x)=x^3(x-1)(x-a)$ the three derivative discriminants' product equals
+$9216=96^2$ times $(4a^2-7a+4)(9a^2-12a+9)(4a^2-2a+4)$, matching the paper's
+square criterion. $\sound$
+\end{theorem}
+\begin{proof}\leanok
+\lean{AuditLncscov.q_expand}, \lean{AuditLncscov.discriminants},
+\lean{AuditLncscov.num_factor1}, \lean{AuditLncscov.C4_transform},
+\lean{AuditLncscov.prod_a_eq}, \lean{AuditLncscov.C4_point},
+\lean{AuditLncscov.OnC4}, \lean{AuditLncscov.thm8_conditional},
+\lean{AuditLncscov.X3_gives_a0}.
+\end{proof}
+
+\begin{remark}[LNCS survey: Thm 10 $z$-value typo, spot-checks]\label{rem:lncs-typo}
+\lean{AuditLncscov.thm10_correct_z}\leanok
+The printed $z$ in Theorem 10 is a typo ($3004207$ vs.\ correct $30042907$);
+certified via \lean{AuditLncscov.thm10_printed_z_wrong}. $\erratum$.
+Out-of-scope survey identities (Nuptial, Serre, Diophantus) checked as
+faithfulness spot-checks (\lean{AuditLncscov.thm6_solution},
+\lean{AuditLncscov.serre_identity}).
+\end{remark}
+
+\section{Lee, M.Sc.\ thesis (UBC Okanagan 2011)}
+
+\begin{theorem}[Chapter 5: cubic-field Diophantine system]\label{thm:ubc-51}
+\lean{AuditUBCThesis.thm51_main}\leanok
+The Kaneko-type system $\mathrm{Sys51}$, its six solutions and the elimination
+chain, with Thue-completeness bound as hypothesis. $\sound$
+\end{theorem}
+\begin{proof}\leanok
+\lean{AuditUBCThesis.Sys51}, \lean{AuditUBCThesis.sol51_a},
+\lean{AuditUBCThesis.elim_5_2}, \lean{AuditUBCThesis.elim_5_3},
+\lean{AuditUBCThesis.param_5_4}, \lean{AuditUBCThesis.complete_square},
+\lean{AuditUBCThesis.sq_ne_two_mod3}, \lean{AuditUBCThesis.twelve_not_sq_mod16},
+\lean{AuditUBCThesis.tab51_m1}.
+\end{proof}
+
+\begin{theorem}[Chapter 6: factorisation of $x^5+a x^m+1$]\label{thm:ubc-6}
+\lean{AuditUBCThesis.thm61_p1}\leanok
+The Ch.\ 6 factorisations and worked instances, with the two genus-2 Jacobian
+rank data bound as hypotheses. $\sound$
+\end{theorem}
+\begin{proof}\leanok\uses{thm:ubc-51}
+\lean{AuditUBCThesis.Sys52}, \lean{AuditUBCThesis.typo_5_8},
+\lean{AuditUBCThesis.div_6_1}, \lean{AuditUBCThesis.disc_6_4},
+\lean{AuditUBCThesis.map_6_6}, \lean{AuditUBCThesis.thm61_p6},
+\lean{AuditUBCThesis.thm62_p15}.
+\end{proof}
+
+\begin{theorem}[Rabinowitz constant (transitive error)]\label{thm:ubc-rab}
+\lean{AuditUBCThesis.thm62_p22400_gap}\leanok
+The Rabinowitz result quoted at Thm 6.2, $x^5-x\pm22400$, is wrong; correct is
+$\pm 22440$ ($55\cdot408=22440$).  Verdict: transitive error in a cited source
+$\gap$ [independently verified].  Green node certifies the arithmetic defect.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:ubc-6}
+\lean{AuditUBCThesis.thm62_p22400_actual}; future-work $\Q$-derived spot-check
+\lean{AuditUBCThesis.qderived_f}, \lean{AuditUBCThesis.qderived_fppp}.
+\end{proof}
+
+\begin{theorem}[Lee Lemmas 6.1--6.2 rank data]\label{thm:ubc-rank}
+\uses{thm:ubc-6}
+The two genus-2 Jacobian rank determinations rest on Magma.
+$\pendingmagma$ --- white node.
+\end{theorem}
+
+% ============================================================================
+\chapter{Family 2 (B\"uchi) and residual open kernels}
+% ============================================================================
+
+\begin{theorem}[B\"uchi problem, Xiao \S8--9]\label{thm:buchi-xiao}
+The known calibration point of Family~2: Xiao \S8--9 has a confirmed $\gap$
+(\texttt{buchi\_xiao}).  Not Lean-formalised --- white node, open kernel.
+\end{theorem}
+
+\begin{remark}[Unobtained corpus (bibliographically recorded)]\label{rem:unobtainable}
+By the frozen definition of completeness, the following remain
+$\unobtainable$ (white nodes, open kernel), each with a retrieval path on
+record: the 2.5 Australian-journal items (Galvin 1990; Galvin--MacDougall 1994;
+Chapple 1960 reprinted in the same 1990 issue --- one acquisition drops two),
+and the two unpublished manuscripts (Guy's 1989 9-page manuscript --- Calgary
+archive; Zagier's 1989 memo --- MPIM enquiry).  Caldwell 1990 (Math.\ Spectrum)
+is obtained (scan) and queued for OCR-side audit.
+\end{remark}
+
+\begin{remark}[Global status]\label{rem:global}
+\uses{thm:flynn-main,thm:bm-thm7,thm:bm-table5,ex:stroeker-41,thm:qnice-21-iff,rem:carroll-refuted}
+Ledger v2: audited $=$ full 13-paper inventory $+$ 7 Tier-B papers.
+Genuine mathematical errors: 4 (BM Thm 7 $\gap$; BM Table 5 $m=33$; Stroeker
+Ex.\ 4.1; qnice Thm 2.1 ``iff''); refuted-by-later: 1 (Carroll 1989,
+counterexample mechanically reconstructed); statement erratum: 2; transitive
+error: 1; plus micro-typos.  Symmetric soundness: Flynn 2001 fully sound, Evard
+GAP 0, and the large majority of claims survived machine verification.
+Kernel certificate: all 13 audit Lean files error 0 / sorry 0 / native\_decide
+0, all declarations std-3.
+\end{remark}

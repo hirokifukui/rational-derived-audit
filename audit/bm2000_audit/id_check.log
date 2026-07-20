@@ -1,0 +1,50 @@
+PASS S1 y = x(x-9)(x-24)
+PASS S1 y' = 3(x-4)(x-18)
+PASS S1 y'' = 6(x-11)
+PASS S2 a^2-a+1 = ((w^2-w+1)/(w^2-1))^2
+PASS S2 Delta(F) = 27b^2-2(a-2)(a+1)(2a-1)b-a^2(a-1)^2
+PASS S2 disc_b(Delta F) = 16(a^2-a+1)^3
+PASS T1 y' = x(x-1)(5x^2-(4a+3)x+2a)
+PASS T1 y'' = 20x^3-12(a+2)x^2+6(2a+1)x-2a
+PASS T1 y''' = 6(10x^2-4(a+2)x+(2a+1))
+PASS T1 disc(y' quad) = 16a^2-16a+9
+PASS T1 disc(y''' quad) = 4*(4a^2-4a+6)  [=16a^2-16a+24]
+PASS S5 y''' = 24x-24(a+b+c)
+PASS S5 y'(x+(a+b+c)) = 4(x^3 - p x + q)
+PASS S5 y''(x+(a+b+c)) = 4(3x^2 - p)
+PASS T3 3*dx^2 = dA^2+dB^2+dC^2
+PASS T3 da = u(u-v-w)-2vw
+PASS T3 db = v(-u+v-w)-2uw
+PASS T3 dc = w(-u-v+w)-2uv
+PASS T5 (G/2)^2 + 27(f/3)^2 = H^3
+FAIL T6 fwd: 4p^3-27q^2 = [(a0-b0)(a0-c0)(b0-c0)]^2
+PASS T6 rev: x^3-H x+(2/3)f = [x-(2u+10v)][x-(u+6v)][x+(3u+16v)]
+PASS S9 Delta(f')=Res(f',f'') = -16 D6(a,b)
+PASS S9 D6(0,0)=0
+PASS S9 D6(1,1)=0
+PASS S9 D6(1/2,1/2)=1/2
+PASS S9 Hess(0,0)=(18,-9,18)
+PASS S9 Hess(1/2,1/2)=(9/8,-39/8,9/8)
+PASS S9 Hess(1,1)=(18,-9,18)
+PASS S9 grad D6 (0,0)=0
+PASS S9 grad D6 (1/2,1/2)=0
+PASS S9 grad D6 (1,1)=0
+PASS S9 DeltaF leading coeff in c = 256
+FAIL S9 disc_c(DeltaF) = -2^12 (a-b-1)^2(a-b+1)^2(a+b-1)^2 D6^3  (line 568)
+FAIL S9 line-611 form 2^8 (...)^2 Delta(f')^3 CONTRADICTS line-568  [expect FAIL]
+FAIL S9 disc_c(DeltaF) = 1 * sym * Delta(f')^3  (prefactor exactly 1)
+S9 note: prefactor(DeltaF/(sym*Delta(f')^3)) = -1/256 ; since Delta(f')^3=(-16D6)^3=-4096 D6^3, this equals -2^12 D6^3 * sym  => line 568 correct, line 611's 2^8 is the typo (team P6).
+PASS S11 disc(y' quad)=4(4a^2-7a+4)
+PASS S11 disc(y'' quad)=4(9a^2-12a+9)
+PASS S11 disc(y''' quad)=4(4a^2-2a+4)
+PASS S11 (5) under a=(w-1)/(w+1) gives C: (2z)^2 = ... i.e. lhs5*(w+1)^6 = 4*sext
+PASS S11 E1 cubic = 9w^3+195w^2+975w+1125
+PASS S11 E2 = reversed coeffs 1125,975,195,9
+PASS S11 (3,432) on D: (9+15)(9+45)(9+135)=432^2
+PASS S11 Cassels: none of the 8 elements in (Q*)^2x(Q*)^2  => A not in ker(mu)
+S11 pairs: [(30, 120), (-450, -1800), (-5400, 30), (81000, -450), (-4050, 120), (60750, -1800), (-5400, -4050), (81000, 60750)]
+PASS S12 target quadratics present: 9a^2-6a+9, 9a^2-14a+9 well-formed
+PASS S12 9a^2-6a+9 is a square under a=2(p^2-3pq)/(3(p^2-q^2))
+S12 9a^2-6a+9 under chord = (p - q)^-2 * (p + q)^-2 * (3*p^2 - 2*p*q + 3*q^2)^2
+PASS S12 (9a^2-14a+9)*(3(p^2-q^2))^2 = 81q^4-252q^3p+246q^2p^2+36qp^3+33p^4
+=== id_check done ===

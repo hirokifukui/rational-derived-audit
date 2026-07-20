@@ -1,0 +1,22 @@
+paper,biblio,n_claims,sound,sound_mc,gap,conj,refuted,unchecked,pending_magma,out_of_scope,ambiguous,table_rows_extra
+bk1995,"Buchholz-Kelly 1995, Bull. Austral. Math. Soc. 51",18,2,13,0,0,0,2,0,0,1,4
+bm2000,"Buchholz-MacDougall 2000, J. Number Theory 81",26,8,12,3,2,0,1,0,0,0,33
+bremner16,"Bremner-Carrillo 2016, J. Number Theory 168",10,8,1,0,0,0,0,0,0,1,0
+carrillo,"Carrillo 2019, PhD thesis Arizona State Univ (Part I)",46,10,0,1,0,0,0,3,31,1,40
+diocalc,"Choudhry 2015, J. Number Theory 153",28,26,0,1,1,0,0,0,0,0,0
+evard,"Evard 2004, arXiv math/0407256",39,37,0,0,1,0,1,0,0,0,0
+flynn2001,"Flynn 2001, Proc. Edinb. Math. Soc. (2) 44",27,26,1,0,0,0,0,0,0,0,0
+genus5,"Gonzalez-Jimenez 2015, arXiv:1311.5759 (genus-5 coverings)",30,16,8,0,2,0,1,1,0,2,0
+lncscov,"Flynn ~2001, LNCS 'Coverings of Curves of Genus 2'",35,13,2,0,1,0,0,0,18,1,0
+nicerational,"MacLeod 2013, arXiv:1312.1793 ('Nice' Rational Functions)",32,28,0,0,2,0,0,0,0,2,6
+qnice,"Anton-Sapar-Johari 2018, J. Phys. Conf. Ser. 1132",8,7,0,1,0,0,0,0,0,0,0
+stroeker,"Stroeker 2002, Econometric Institute Report EI 2002-30",22,17,0,2,1,0,2,0,0,0,135
+ubcthesis,"Lee 2011, M.Sc. thesis Univ. British Columbia",28,12,9,2,1,0,1,0,0,3,8
+tierB_bfm1992,"Buddenhagen-Ford-May 1992, Math. Mag. 65(4)",11,0,11,0,0,0,0,0,0,0,28
+tierB_schulz1991,"Schulz 1991, Math. Mag. 64(3)",8,1,7,0,0,0,0,0,0,0,0
+tierB_gr1989,"Graham-Roberts 1989, Math. Mag. 62(2)",7,0,7,0,0,0,0,0,0,0,18
+tierB_guy1989,"Guy 1989, Amer. Math. Monthly 96(10) (Unsolved Problems)",3,0,3,0,0,0,0,0,0,0,0
+tierB_gh1994,"Griffiths-Hirst 1994, Amer. Math. Monthly 101(2)",9,2,7,0,0,0,0,0,0,0,9
+tierB_carroll1989,"Carroll 1989, Amer. Math. Monthly 96(2) (p.130 missing)",3,1,1,0,0,1,0,0,0,0,0
+tierB_bg1980,"Bruggeman-Gush 1980, Math. Mag. 53(4) (table tail missing)",4,0,3,0,0,0,0,0,0,1,2
+TOTAL,"20 papers (13 audit files + tierB decomposed into 7)",394,214,85,10,11,1,8,4,49,12,283

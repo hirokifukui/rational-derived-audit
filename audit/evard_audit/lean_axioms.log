@@ -1,0 +1,7 @@
+'AuditEvard.evard_deriv_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditEvard.evard_thm63_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditEvard.evard_prop41_avg_integer' depends on axioms: [propext, Quot.sound]
+'AuditEvard.evard_thm71_E1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditEvard.parity_all_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditEvard.parity_some_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditEvard.parity_two_even' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,160 @@
+// dep_graph.dot -- dependency graph of the verify_audit blueprint.
+// Track: Champagne / lean_formalization / verify_audit
+// Source of truth: CORPUS.md (family ledger v2) + content.tex.
+//
+// NODE FILL (formalisation status):
+//   fillcolor=palegreen  -> kernel-verified (\leanok)         [green node]
+//   fillcolor=white      -> open kernel: not Lean-formalised  [white node]
+//                           (CAS-only, Magma-pending, conjectural/refuted,
+//                            unobtained).  There are no "blue" (lean-but-
+//                            unverified) nodes: all 13 audit Lean files are
+//                            kernel-verified std-3.
+// NODE BORDER (mathematical verdict, orthogonal to fill):
+//   color=red      -> GAP / REFUTED        color=orange -> CONJ
+//   color=gray + style=dashed -> PENDING-MAGMA / UNOBTAINABLE
+//   color=black    -> SOUND / SOUND-MC / ERRATUM
+//
+// Rendered with:  dot -Tsvg dep_graph.dot -o dep_graph.svg
+// (graphviz `dot` was not available in the authoring environment; the file is
+//  syntactically hand-verified.  See BLUEPRINT_STATUS.md.)
+
+digraph verify_audit {
+  rankdir=LR;
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10, fillcolor=white, color=black];
+  edge [color="#555555", arrowsize=0.7];
+
+  // ---- unifying engine ------------------------------------------------
+  E0            [label="E0: cond 576 orbit engine\n(MC, not formalised)", fillcolor=white];
+
+  // ---- Tier B pioneer layer (all leanok / SOUND) ----------------------
+  tierb_scope   [label="Tier B scope", shape=note, fillcolor=white];
+  bfm           [label="BFM nice cubics\nbfm_dickson", fillcolor=palegreen];
+  schulz        [label="Schulz Delta criterion\nsch_bm_faithful", fillcolor=palegreen];
+  gr            [label="Graham-Roberts\ngr_crit_disc", fillcolor=palegreen];
+  guy           [label="Guy base pt on E0\nguy_eq_bm_curve", fillcolor=palegreen];
+  gh            [label="Griffiths-Hirst\ngh_exam_disc", fillcolor=palegreen];
+  bg            [label="Bruggeman-Gush\nbg_fpp_root", fillcolor=palegreen];
+  carroll       [label="Carroll 308/360\ncarroll_qn_deriv", fillcolor=palegreen];
+  carroll_ref   [label="Carroll 1989 conj\nREFUTED (recon MC)", fillcolor=white, color=red];
+
+  // ---- Buchholz-Kelly 1995 (pilot, all leanok / SOUND) ----------------
+  bk_objects    [label="BK95 curve/a-map/RDQ\nonE", fillcolor=palegreen];
+  bk_avalues    [label="BK95 a-values\na_at_Q", fillcolor=palegreen];
+  bk_main       [label="BK95 Thm 1/2\nbk1995_main  SOUND", fillcolor=palegreen];
+
+  // ---- BM 2000 (Sage-only => white) -----------------------------------
+  bm_mode       [label="BM audit: Sage-only", shape=note, fillcolor=white];
+  bm_class      [label="BM classification core\nSOUND-MC", fillcolor=white];
+  bm_thm2       [label="BM Thm 2 (conditional)", fillcolor=white];
+  bm_conj12     [label="BM Conj 1 & 2\nCONJ", fillcolor=white, color=orange];
+  bm_thm7       [label="BM Thm 7\nGAP", fillcolor=white, color=red];
+  bm_table5     [label="BM Table 5 m=33\nrank 1->2  GAP", fillcolor=white, color=red];
+  bm_obs1       [label="BM Obs 1 false + typos\nERRATUM", fillcolor=white];
+
+  // ---- Flynn 2001 (most load-bearing, all leanok / SOUND) -------------
+  flynn_curves  [label="F1, C1 curves\nonF1", fillcolor=palegreen];
+  flynn_disc    [label="disc square-conditions\ndisc_qppp", fillcolor=palegreen];
+  flynn_reduce  [label="reduce to F1 point\nreduce_to_F1", fillcolor=palegreen];
+  flynn_e52     [label="E52 / Q(sqrt-15)\nP1_on_E52", fillcolor=palegreen];
+  flynn_main    [label="Flynn = BM Conj2\nflynn2001_main  SOUND", fillcolor=palegreen];
+
+  // ---- Stroeker (Ex 4.1 rank error) -----------------------------------
+  str_curves    [label="E1, E2 families\nonE1", fillcolor=palegreen];
+  str_alg       [label="factor/disc backbone\neq3_disc", fillcolor=palegreen];
+  str_typo      [label="E2 disc typo\ndisc_E2_typo_gap  ERRATUM", fillcolor=palegreen];
+  str_41        [label="Stroeker Ex 4.1\nf42_fp_roots  rank 2->1 GAP", fillcolor=palegreen, color=red];
+  str_main      [label="Stroeker Thm 3.1-3.2\nstroeker_thm31_32", fillcolor=palegreen];
+
+  // ---- Bremner-Carrillo 2016 ------------------------------------------
+  bc_deriv      [label="quartic derivatives\nquartic_deriv1", fillcolor=palegreen];
+  bc_22         [label="B-C Thm 2.2\nbremner16_thm22", fillcolor=palegreen];
+  bc_surface    [label="deg-12 surface Thm 3.3\ndeg12_E1_on_surface", fillcolor=palegreen];
+  bc_385        [label="385-curve rank distr\nPENDING-MAGMA", fillcolor=white, color=gray, style="filled,rounded,dashed"];
+
+  // ---- Carrillo 2019 thesis (Part I) ----------------------------------
+  car_intro     [label="intro/Choudhry cubics\nintro_cubic_f", fillcolor=palegreen];
+  car_011       [label="Carrillo Thm 0.1.1\nthm011_fp", fillcolor=palegreen];
+  car_021       [label="Carrillo Thm 0.2.1\nthm021_x2coeff_gap  GAP", fillcolor=palegreen, color=red];
+  car_p3        [label="0.2.1 p/3 -> 3/p\nERRATUM", fillcolor=white];
+  car_surface   [label="Sandwich/conic/surface\neq19_surface", fillcolor=palegreen];
+  car_search    [label="search exhaustiveness\nPENDING-MAGMA", fillcolor=white, color=gray, style="filled,rounded,dashed"];
+
+  // ---- Choudhry 2015 diocalc ------------------------------------------
+  dio_quartic   [label="nice quartic family\nquartic_family", fillcolor=palegreen];
+  dio_quintic   [label="quintic + Eq(24) typo\nquintic_eq24_correct", fillcolor=palegreen];
+  dio_sextic    [label="sextic 2P/3P\nsextic_family_from_point", fillcolor=palegreen];
+
+  // ---- qnice 2018 (iff gap) -------------------------------------------
+  qn_11         [label="qnice Lemma 1.1\nlemma11_relations_quartic", fillcolor=palegreen];
+  qn_core       [label="Thm 2.1 construction\nthm21_eq5  SOUND", fillcolor=palegreen];
+  qn_iff        [label="Thm 2.1 'iff'\nGAP", fillcolor=white, color=red];
+
+  // ---- Evard / MacLeod / genus5 / LNCS / Lee --------------------------
+  evard_63      [label="Evard Thm 6.3/6.4\nevard_thm63_quartic  SOUND", fillcolor=palegreen];
+  mac_deriv     [label="MacLeod identities\nR32_crit_quartic", fillcolor=palegreen];
+  mac_curve     [label="MacLeod S4 elliptic\nparam_conic", fillcolor=palegreen];
+  g5_backbone   [label="genus5 backbone\nreduce_to_341", fillcolor=palegreen];
+  g5_answers    [label="four C(Q) answers\nchabauty_answer  SOUND-MC", fillcolor=palegreen];
+  g5_selmer     [label="Selmer tables\nPENDING-MAGMA", fillcolor=white, color=gray, style="filled,rounded,dashed"];
+  lncs_conj2    [label="LNCS Conj-2 reduction\nconj2_disc_product", fillcolor=palegreen];
+  lncs_typo     [label="LNCS Thm 10 z typo\nthm10_correct_z  ERRATUM", fillcolor=palegreen];
+  ubc_51        [label="Lee Ch.5 system\nthm51_main", fillcolor=palegreen];
+  ubc_6         [label="Lee Ch.6 factorisation\nthm61_p1", fillcolor=palegreen];
+  ubc_rab       [label="Rabinowitz 22400->22440\nthm62_p22400_gap  GAP", fillcolor=palegreen, color=red];
+  ubc_rank      [label="Lee Lem 6.1-6.2 rank\nPENDING-MAGMA", fillcolor=white, color=gray, style="filled,rounded,dashed"];
+
+  // ---- Family 2 + residual open kernels -------------------------------
+  buchi_xiao    [label="Buchi Xiao S8-9\nGAP", fillcolor=white, color=red];
+  unobtainable  [label="2.5 AU journals + 2 unpub\nUNOBTAINABLE", fillcolor=white, color=gray, style="filled,rounded,dashed"];
+  global        [label="Ledger v2 status\n4 errors / 1 refuted", shape=doubleoctagon, fillcolor=white];
+
+  // ==== EDGES (prerequisite -> dependent) ==============================
+  E0 -> tierb_scope;  E0 -> guy;  E0 -> carroll_ref;  E0 -> bm_mode;
+  E0 -> bm_table5;    E0 -> str_41;
+  tierb_scope -> bfm; tierb_scope -> schulz; tierb_scope -> gr;
+  tierb_scope -> gh;  tierb_scope -> bg; tierb_scope -> carroll;
+  bfm -> guy;         carroll -> carroll_ref;
+
+  bk_objects -> bk_avalues; bk_avalues -> bk_main; bk_main -> bm_conj12;
+
+  bm_mode -> bm_class; bm_mode -> bm_conj12; bm_mode -> bm_obs1;
+  bm_class -> bm_thm2; bm_class -> bm_thm7; bm_class -> bm_table5;
+
+  flynn_curves -> flynn_reduce; flynn_disc -> flynn_reduce;
+  flynn_reduce -> flynn_main;  flynn_e52 -> flynn_main;
+  bm_conj12 -> flynn_main;
+
+  str_curves -> str_alg; str_alg -> str_41; E0 -> str_41;
+  str_41 -> str_main; str_typo -> str_main;
+
+  bc_deriv -> bc_22; bc_22 -> bc_surface; bc_surface -> bc_385;
+  bc_22 -> car_p3;
+
+  car_intro -> car_011; car_011 -> car_021; car_021 -> car_p3;
+  car_021 -> car_surface; car_surface -> car_search;
+
+  dio_quartic -> dio_quintic; dio_quintic -> dio_sextic;
+
+  qn_11 -> qn_core; qn_core -> qn_iff;
+
+  mac_deriv -> mac_curve;
+  g5_backbone -> g5_answers; g5_answers -> g5_selmer;
+  ubc_51 -> ubc_6; ubc_6 -> ubc_rab; ubc_6 -> ubc_rank;
+
+  // roll-up into the global status (the four errors + refuted)
+  flynn_main -> global; bm_thm7 -> global; bm_table5 -> global;
+  str_41 -> global; qn_iff -> global; carroll_ref -> global;
+  ubc_rab -> global; buchi_xiao -> global; unobtainable -> global;
+
+  // ---- legend ---------------------------------------------------------
+  subgraph cluster_legend {
+    label="Legend"; fontname="Helvetica"; fontsize=11; color=gray;
+    L_green [label="green = leanok\n(kernel-verified)", fillcolor=palegreen];
+    L_white [label="white = open kernel\n(not formalised)", fillcolor=white];
+    L_gap   [label="red border = GAP/REFUTED", fillcolor=white, color=red];
+    L_conj  [label="orange border = CONJ", fillcolor=white, color=orange];
+    L_pend  [label="gray dashed = pending/unobtainable", fillcolor=white, color=gray, style="filled,rounded,dashed"];
+    L_green -> L_white [style=invis]; L_white -> L_gap [style=invis];
+    L_gap -> L_conj [style=invis]; L_conj -> L_pend [style=invis];
+  }
+}

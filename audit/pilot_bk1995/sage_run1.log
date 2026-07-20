@@ -1,0 +1,84 @@
+======================================================================
+BK1995 SAGE VERIFICATION
+======================================================================
+
+--- CLAIM A: E : Y^2 = X(X-48)(X+6) ---
+E = Elliptic Curve defined by y^2 = x^3 - 42*x^2 - 288*x over Rational Field
+a-invariants: (0, -42, 0, -288, 0)
+expand X(X-48)(X+6) = X^3 - 42*X^2 - 288*X
+
+discriminant of E = 3869835264
+factor(disc) = 2^16 * 3^10
+paper claims Delta = 2^16 * 3^10 = 3869835264
+
+rank = 1
+torsion subgroup = Torsion Subgroup isomorphic to Z/2 + Z/2 associated to the Elliptic Curve defined by y^2 = x^3 - 42*x^2 - 288*x over Rational Field
+torsion order = 4
+torsion structure invariants = (2, 2)
+torsion points = [(0 : 1 : 0), (-6 : 0 : 1), (0 : 0 : 1), (48 : 0 : 1)]
+
+--- generator check ---
+Is (75,405) on E? True
+Q = (75 : 405 : 1)  order: +Infinity
+E.gens() = [(-2 : 20 : 1)]
+free generator from Sage: (-2 : 20 : 1) order +Infinity
+
+2-torsion x=coords should be -6,0,48
+   (0 : 1 : 0) order 1
+   (-6 : 0 : 1) order 2
+   (0 : 0 : 1) order 2
+   (48 : 0 : 1) order 2
+
+--- CLAIM B: map a and RDQ property ---
+a(75,405) = 90/77  (paper table n=1: 90/77)
+a=90/77 is RDQ (all f,f',f'',f''' have rational roots)? True
+   f^(0): rational roots [(90/77, 1), (1, 1), (0, 2)]  complete=True
+   f^(1): rational roots [(12/11, 1), (15/28, 1), (0, 1)]  complete=True
+   f^(2): rational roots [(6/7, 1), (5/22, 1)]  complete=True
+   f^(3): rational roots [(167/308, 1)]  complete=True
+9a^2-14a+9, 9a^2-6a+9 for a=90/77: (29241/5929, 84681/5929, True, True)
+
+--- CLAIM C: table n*Q, a-values ---
+n=1: 1*Q x-matches-paper=True  a=90/77  a-matches-paper=True
+      is RDQ? True
+n=2: 2*Q x-matches-paper=False  a=167167/497610  a-matches-paper=True
+      is RDQ? True
+n=3: 3*Q x-matches-paper=False  a=-128665027260/69283212011  a-matches-paper=False
+      is RDQ? True
+n=4: 4*Q x-matches-paper=True  a=7010366636418797651/4173952380480465660  a-matches-paper=True
+      is RDQ? True
+
+--- CLAIM D: (0,0),(48,0) not RDPs ---
+  a((0, 0))=5/3  9a^2-14a+9=32/3 square?False
+  a((48, 0))=3/5  9a^2-14a+9=96/25 square?False
+
+--- CLAIM E: E_S(Q) = {m(-6,0)+nQ}, m=0,1 tested ---
+a(-6,0) = 0
+  m=0 n=1: RDP=True
+  m=0 n=2: RDP=True
+  m=0 n=3: RDP=True
+  m=0 n=4: RDP=True
+  m=0 n=5: RDP=True
+  m=1 n=1: x=-2 pole
+  m=1 n=2: RDP=True
+  m=1 n=3: RDP=True
+  m=1 n=4: RDP=True
+  m=1 n=5: RDP=True
+all m in{0,1}, n=1..5 give RDP: True
+
+  cross-check: (0,0)+nQ and (48,0)+nQ should NOT be RDP
+   (0, 0) + 1 Q: RDP=False
+   (0, 0) + 2 Q: RDP=False
+   (0, 0) + 3 Q: RDP=False
+   (48, 0) + 1 Q: RDP=False
+   (48, 0) + 2 Q: RDP=False
+   (48, 0) + 3 Q: RDP=False
+
+--- CLAIM F: transformation identities ---
+(9X^2-14X+9)(9X^2-6X+9) = 81*Xv^4 - 180*Xv^3 + 246*Xv^2 - 180*Xv + 81
+81*lhs(U/9) = U^4 - 20*U^3 + 246*U^2 - 1620*U + 6561  (paper: U^4-20U^3+246U^2-1620U+6561)
+after U=W+5 = W^4 + 96*W^2 - 160*W + 2736  (paper: W^4+96W^2-160W+2736)
+
+======================================================================
+VERIFICATION COMPLETE
+======================================================================

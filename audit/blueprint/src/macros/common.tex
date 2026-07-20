@@ -1,0 +1,43 @@
+% Put any macro and import needed for the project here.
+% This will be used by both the web and print versions of the blueprint.
+% This file is not meant to be built. Build src/web.tex or src/print.tex instead.
+%
+% Track: verify_audit  (Champagne / lean_formalization)
+% Subject: the "rational-derived / nice polynomials" family — 60-year full audit.
+
+% ---- Number fields / letters ----
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\bbq}{\mathbb{Q}}
+\newcommand{\bbz}{\mathbb{Z}}
+
+% ---- Paired delimiters ----
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\brac}[1]{\left( #1\right)}
+
+% ---- Operators ----
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\cond}{cond}
+\DeclareMathOperator{\Jac}{Jac}
+
+% ---- Audit-verdict badges -----------------------------------------------
+% These make the SOUND / GAP / REFUTED / ... verdicts visible inline and are
+% colour-consistent with the dependency graph (dep_graph.dot).
+%   green  = kernel-verified (leanok)        white = open kernel / not formalised
+% The badges below tag the *mathematical* verdict, independently of the node
+% colour (which tracks Lean-formalisation status only).
+\newcommand{\sound}{\textcolor{ForestGreen}{\textbf{[SOUND]}}}
+\newcommand{\soundmc}{\textcolor{ForestGreen}{\textbf{[SOUND-MC]}}}   % machine/CAS-checked, no Lean
+\newcommand{\gap}{\textcolor{BrickRed}{\textbf{[GAP]}}}
+\newcommand{\refuted}{\textcolor{BrickRed}{\textbf{[REFUTED]}}}
+\newcommand{\conj}{\textcolor{Orange}{\textbf{[CONJ]}}}
+\newcommand{\erratum}{\textcolor{RoyalBlue}{\textbf{[ERRATUM]}}}
+\newcommand{\pendingmagma}{\textcolor{Gray}{\textbf{[PENDING-MAGMA]}}}
+\newcommand{\unobtainable}{\textcolor{Gray}{\textbf{[UNOBTAINABLE]}}}
+\newcommand{\unchecked}{\textcolor{Gray}{\textbf{[UNCHECKED]}}}

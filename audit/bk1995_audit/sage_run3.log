@@ -1,0 +1,55 @@
+======================================================================
+FLAG-1: sign adjudication of paper Table points
+======================================================================
+
+--- n=1 ---
+  computed  nQ  = (75, 405)
+  computed -nQ  = (75, -405)
+  paper table pt= (75, 405)   on_curve=True
+  paper pt == +nQ ? True      paper pt == -nQ ? False
+  a(+nQ) = 90/77
+  a(-nQ) = 0
+  paper a = 90/77
+  paper a == a(+nQ)? True     paper a == a(-nQ)? False
+  RDQ(a(+nQ))=True  RDQ(a(-nQ))=True
+
+--- n=2 ---
+  computed  nQ  = (5329/100, -129283/1000)
+  computed -nQ  = (5329/100, 129283/1000)
+  paper table pt= (5329/100, 129283/1000)   on_curve=True
+  paper pt == +nQ ? False      paper pt == -nQ ? True
+  a(+nQ) = 167167/497610
+  a(-nQ) = 77/90
+  paper a = 167167/497610
+  paper a == a(+nQ)? True     paper a == a(-nQ)? False
+  RDQ(a(+nQ))=True  RDQ(a(-nQ))=True
+
+--- n=3 ---
+  computed  nQ  = (2447877675/4713241, -116043549439635/10232446211)
+  computed -nQ  = (2447877675/4713241, 116043549439635/10232446211)
+  paper table pt= (2447877675/4713241, 116043549439635/10232446211)   on_curve=True
+  paper pt == +nQ ? False      paper pt == -nQ ? True
+  a(+nQ) = -128665027260/69283212011
+  a(-nQ) = 497610/167167
+  paper a = 128665027260/69283212011
+  paper a == a(+nQ)? False     paper a == a(-nQ)? False
+  RDQ(a(+nQ))=True  RDQ(a(-nQ))=True
+
+--- n=4 ---
+  computed  nQ  = (978328360054081/6685637635600, 25593591021206391940079/17286785808865496000)
+  computed -nQ  = (978328360054081/6685637635600, -25593591021206391940079/17286785808865496000)
+  paper table pt= (978328360054081/6685637635600, 25593591021206391940079/17286785808865496000)   on_curve=True
+  paper pt == +nQ ? True      paper pt == -nQ ? False
+  a(+nQ) = 7010366636418797651/4173952380480465660
+  a(-nQ) = -69283212011/128665027260
+  paper a = 7010366636418797651/4173952380480465660
+  paper a == a(+nQ)? True     paper a == a(-nQ)? False
+  RDQ(a(+nQ))=True  RDQ(a(-nQ))=True
+
+======================================================================
+Reciprocity: a(-nQ) vs 1/a(+nQ)
+  n=1: a(-nQ)=0 ; 1/a(+nQ)=77/90 ; equal? False
+  n=2: a(-nQ)=77/90 ; 1/a(+nQ)=497610/167167 ; equal? False
+  n=3: a(-nQ)=497610/167167 ; 1/a(+nQ)=-69283212011/128665027260 ; equal? False
+  n=4: a(-nQ)=-69283212011/128665027260 ; 1/a(+nQ)=4173952380480465660/7010366636418797651 ; equal? False
+======================================================================
